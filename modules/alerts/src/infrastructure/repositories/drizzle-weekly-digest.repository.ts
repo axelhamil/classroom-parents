@@ -51,9 +51,11 @@ export function digestClaimQuery(
     .limit(limit)
     .for("update", { skipLocked: true });
 
+  const leaseEnd = new Date(now.getTime() + leaseSeconds * 1000);
+
   return exec
     .update(alertWeeklyDigest)
-    .set(claimedSet(alertWeeklyDigest, leaseSeconds))
+    .set({ ...claimedSet(alertWeeklyDigest, leaseSeconds), nextAttemptAt: leaseEnd })
     .where(inArray(alertWeeklyDigest.id, due))
     .returning();
 }

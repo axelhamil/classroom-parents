@@ -90,7 +90,7 @@ export class Alert extends Aggregate<AlertProps, AlertId> {
     const { now } = clock;
     const before = this.occurrence();
     this._props.origin = plan.origin;
-    if (this._props.status.value === "sent" && !this.rearms(plan.time, deadline, quiet, clock)) {
+    if (this.reachedItsTime(now) && !this.rearms(plan.time, deadline, quiet, clock)) {
       this._props.deadlineAt = deadline.at;
       return;
     }
@@ -136,6 +136,12 @@ export class Alert extends Aggregate<AlertProps, AlertId> {
 
   private occurrence(): Occurrence {
     return { pending: this.isPending(), time: this._props.time };
+  }
+
+  private reachedItsTime(now: Date): boolean {
+    if (this._props.status.value === "sent") return true;
+
+    return this.isPending() && !this._props.time.isAfter(now);
   }
 
   private renewSince(before: Occurrence): void {
