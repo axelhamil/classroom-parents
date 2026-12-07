@@ -4,7 +4,7 @@ Hand-over checklist for the owner of the hosting accounts. Everything else (inst
 
 ## 1. Accounts and the repository
 
-Vercel (Hobby), Neon (Free), Cloudflare (Free, Workers only), Google Cloud, Resend, Anthropic, a domain you control (`<domain>` below), and a GitHub account.
+Vercel (Hobby), Neon (Free), Cloudflare (Free: DNS of `<domain>`, Email Routing of the contact address, the clock Worker), Google Cloud, Resend, Anthropic, a domain you control (`<domain>` below), and a GitHub account.
 
 Vercel creates a project only from a repository its owner owns: a collaborator on someone else's personal repository cannot import it. Before step 3, the repository must live on your GitHub account:
 
@@ -19,6 +19,8 @@ One project in **AWS Europe (Frankfurt), `aws-eu-central-1`**, Postgres 18 (the 
 
 - `DATABASE_URL`: the **pooled** string (host contains `-pooler`), for every request.
 - `DATABASE_URL_DIRECT`: the **direct** string, for the migrations and for the stream hub's `LISTEN`, which a transaction pooler cannot hold.
+
+Or provision it from the Vercel Marketplace once the `api` project exists (step 3): `vercel integration add neon -m region=fra1` from `apps/api` gives a Postgres 18 database in `aws-eu-central-1` and sets `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` on the project. The api does not read the latter: add `DATABASE_URL_DIRECT` yourself with the same unpooled value, under the Branch Tracking rule of step 3.
 
 Neither is ever given to a preview. Why Neon and not a free Postgres without a compute cap: it is the free EU option documented on Postgres 18; see step 13 for what its 100 CU-hours allow.
 
@@ -71,6 +73,8 @@ Set by the function itself, leave unset: `NODE_ENV` (production on a production 
 | app | `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` | | no | source maps, all three or none |
 | site | `PUBLIC_SITE_URL` | `https://<domain>` | yes | no trailing slash |
 | site | `PUBLIC_APP_URL` | `https://app.<domain>` | yes | no trailing slash |
+| site | `PUBLIC_GOOGLE_CLIENT_ID` | | yes | step 5, the client id the school administrators guide names |
+| site | `PUBLIC_CONTACT_EMAIL` | `contact@<domain>` | yes | the same mailbox as `VITE_CONTACT_EMAIL` |
 
 **Production and previews.** Only `main` deploys production. The api builds nothing else (`git.deploymentEnabled`) and migrates only when `VERCEL_ENV=production`, so no preview reaches the database or the migrations. App and site previews are static builds of the branch with their Preview variables: useful to review the UI and the landing, unable to sign in (see step 4).
 
@@ -82,7 +86,7 @@ Set by the function itself, leave unset: `NODE_ENV` (production on a production 
 
 ## 5. Google OAuth (production client)
 
-1. Google Cloud project dedicated to production, OAuth consent screen External, app name KeepUpKids, support email, logo, homepage `https://app.<domain>`, privacy policy `https://app.<domain>/privacy`, authorised domain `<domain>` verified in Search Console.
+1. Google Cloud project dedicated to production, OAuth consent screen External, app name KeepUpKids, support email, logo, homepage `https://app.<domain>`, privacy policy `https://app.<domain>/legal/privacy-policy` and terms `https://app.<domain>/legal/terms` (both public; `/privacy` is a signed-in settings page), authorised domain `<domain>` verified in Search Console.
 2. OAuth client of type Web: authorised redirect URIs `https://api.<domain>/api/auth/callback/google` (parent sign-in) and `https://api.<domain>/api/auth/callback/google-classroom` (child link).
 3. Enable the Google Classroom API.
 4. Scopes to declare and have verified (sources `apps/api/src/shared/auth/google-scopes.ts` and `modules/children/src/application/config/classroom-scopes.ts`): `openid`, `email`, `profile`, `https://www.googleapis.com/auth/classroom.courses.readonly`, `https://www.googleapis.com/auth/classroom.announcements.readonly`, `https://www.googleapis.com/auth/classroom.student-submissions.me.readonly` (the canonical name Google grants; its alias `classroom.coursework.me.readonly` comes back under this name, so requesting the alias fails the granted scope check). The three Classroom scopes are sensitive: verification needs a justification per scope and a demo video, then 2 to 8 weeks.

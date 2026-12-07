@@ -3,6 +3,7 @@ import { stubChildrenApi } from "./children-fixture";
 
 export const PUBLIC_PAGES: readonly AuditedPage[] = [
   { name: "login", path: "/login" },
+  { name: "legal notice", path: "/legal/notice" },
   { name: "data rights", path: "/legal/data-rights" },
   { name: "accessibility statement", path: "/legal/accessibility" },
   { name: "privacy policy", path: "/legal/privacy-policy" },
@@ -55,6 +56,7 @@ export const WIDTH_GATE_EXEMPT: ReadonlyMap<string, string> = new Map([
  * they paint stops at the reading measure the spec asks for, so only the painted check skips them.
  */
 export const RUNNING_TEXT_PAGES: ReadonlyMap<string, string> = new Map([
+  ["legal notice", "legal prose at the reading measure"],
   ["data rights", "legal prose at the reading measure"],
   ["accessibility statement", "legal prose at the reading measure"],
   ["privacy policy", "legal prose at the reading measure"],

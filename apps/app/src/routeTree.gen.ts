@@ -17,6 +17,7 @@ import { Route as featuresOnboardingOnboardingDotrouteRouteImport } from './feat
 import { Route as featuresLegalAccessibilityDotrouteRouteImport } from './features/legal/accessibility.route'
 import { Route as featuresLegalCookiesDotrouteRouteImport } from './features/legal/cookies.route'
 import { Route as featuresLegalDataRightsDotrouteRouteImport } from './features/legal/data-rights.route'
+import { Route as featuresLegalNoticeDotrouteRouteImport } from './features/legal/notice.route'
 import { Route as featuresLegalPrivacyPolicyDotrouteRouteImport } from './features/legal/privacy-policy.route'
 import { Route as featuresLegalSubProcessorsDotrouteRouteImport } from './features/legal/sub-processors.route'
 import { Route as featuresLegalTermsDotrouteRouteImport } from './features/legal/terms.route'
@@ -80,6 +81,12 @@ const featuresLegalDataRightsDotrouteRoute =
   featuresLegalDataRightsDotrouteRouteImport.update({
     id: '/legal/data-rights',
     path: '/legal/data-rights',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const featuresLegalNoticeDotrouteRoute =
+  featuresLegalNoticeDotrouteRouteImport.update({
+    id: '/legal/notice',
+    path: '/legal/notice',
     getParentRoute: () => rootRouteImport,
   } as any)
 const featuresLegalPrivacyPolicyDotrouteRoute =
@@ -222,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/legal/accessibility': typeof featuresLegalAccessibilityDotrouteRoute
   '/legal/cookies': typeof featuresLegalCookiesDotrouteRoute
   '/legal/data-rights': typeof featuresLegalDataRightsDotrouteRoute
+  '/legal/notice': typeof featuresLegalNoticeDotrouteRoute
   '/legal/privacy-policy': typeof featuresLegalPrivacyPolicyDotrouteRoute
   '/legal/sub-processors': typeof featuresLegalSubProcessorsDotrouteRoute
   '/legal/terms': typeof featuresLegalTermsDotrouteRoute
@@ -251,6 +259,7 @@ export interface FileRoutesByTo {
   '/legal/accessibility': typeof featuresLegalAccessibilityDotrouteRoute
   '/legal/cookies': typeof featuresLegalCookiesDotrouteRoute
   '/legal/data-rights': typeof featuresLegalDataRightsDotrouteRoute
+  '/legal/notice': typeof featuresLegalNoticeDotrouteRoute
   '/legal/privacy-policy': typeof featuresLegalPrivacyPolicyDotrouteRoute
   '/legal/sub-processors': typeof featuresLegalSubProcessorsDotrouteRoute
   '/legal/terms': typeof featuresLegalTermsDotrouteRoute
@@ -281,6 +290,7 @@ export interface FileRoutesById {
   '/legal/accessibility': typeof featuresLegalAccessibilityDotrouteRoute
   '/legal/cookies': typeof featuresLegalCookiesDotrouteRoute
   '/legal/data-rights': typeof featuresLegalDataRightsDotrouteRoute
+  '/legal/notice': typeof featuresLegalNoticeDotrouteRoute
   '/legal/privacy-policy': typeof featuresLegalPrivacyPolicyDotrouteRoute
   '/legal/sub-processors': typeof featuresLegalSubProcessorsDotrouteRoute
   '/legal/terms': typeof featuresLegalTermsDotrouteRoute
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/legal/accessibility'
     | '/legal/cookies'
     | '/legal/data-rights'
+    | '/legal/notice'
     | '/legal/privacy-policy'
     | '/legal/sub-processors'
     | '/legal/terms'
@@ -343,6 +354,7 @@ export interface FileRouteTypes {
     | '/legal/accessibility'
     | '/legal/cookies'
     | '/legal/data-rights'
+    | '/legal/notice'
     | '/legal/privacy-policy'
     | '/legal/sub-processors'
     | '/legal/terms'
@@ -372,6 +384,7 @@ export interface FileRouteTypes {
     | '/legal/accessibility'
     | '/legal/cookies'
     | '/legal/data-rights'
+    | '/legal/notice'
     | '/legal/privacy-policy'
     | '/legal/sub-processors'
     | '/legal/terms'
@@ -403,6 +416,7 @@ export interface RootRouteChildren {
   featuresLegalAccessibilityDotrouteRoute: typeof featuresLegalAccessibilityDotrouteRoute
   featuresLegalCookiesDotrouteRoute: typeof featuresLegalCookiesDotrouteRoute
   featuresLegalDataRightsDotrouteRoute: typeof featuresLegalDataRightsDotrouteRoute
+  featuresLegalNoticeDotrouteRoute: typeof featuresLegalNoticeDotrouteRoute
   featuresLegalPrivacyPolicyDotrouteRoute: typeof featuresLegalPrivacyPolicyDotrouteRoute
   featuresLegalSubProcessorsDotrouteRoute: typeof featuresLegalSubProcessorsDotrouteRoute
   featuresLegalTermsDotrouteRoute: typeof featuresLegalTermsDotrouteRoute
@@ -464,6 +478,13 @@ declare module '@tanstack/react-router' {
       path: '/legal/data-rights'
       fullPath: '/legal/data-rights'
       preLoaderRoute: typeof featuresLegalDataRightsDotrouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/notice': {
+      id: '/legal/notice'
+      path: '/legal/notice'
+      fullPath: '/legal/notice'
+      preLoaderRoute: typeof featuresLegalNoticeDotrouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/legal/privacy-policy': {
@@ -729,6 +750,7 @@ const rootRouteChildren: RootRouteChildren = {
     featuresLegalAccessibilityDotrouteRoute,
   featuresLegalCookiesDotrouteRoute: featuresLegalCookiesDotrouteRoute,
   featuresLegalDataRightsDotrouteRoute: featuresLegalDataRightsDotrouteRoute,
+  featuresLegalNoticeDotrouteRoute: featuresLegalNoticeDotrouteRoute,
   featuresLegalPrivacyPolicyDotrouteRoute:
     featuresLegalPrivacyPolicyDotrouteRoute,
   featuresLegalSubProcessorsDotrouteRoute:
