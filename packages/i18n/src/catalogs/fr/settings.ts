@@ -385,7 +385,7 @@ export default {
         "En lecture seule, depuis le compte Google de chaque enfant que vous liez à l'application.",
       courses: "La liste de ses cours Google Classroom.",
       announcements:
-        "Les annonces de ses enseignants, le temps d'en extraire les dates (le texte n'est pas conservé).",
+        "Les annonces de ses enseignants, le temps d'en extraire les dates : le texte n'est jamais conservé en entier, seul le passage d'où vient une date (300 caractères au plus) est gardé avec l'échéance.",
       coursework: "Ses devoirs et leur date limite, et s'ils sont rendus.",
     },
     limitedUse: {

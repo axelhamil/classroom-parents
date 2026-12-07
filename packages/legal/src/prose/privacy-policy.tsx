@@ -1,25 +1,21 @@
 import { TextLink } from "@packages/ui/components/ui/text-link";
 import { TypographyH2, TypographyList, TypographyP } from "@packages/ui/components/ui/typography";
-import { Link } from "@tanstack/react-router";
-import type { ReactElement } from "react";
-import { ContactLink } from "../components/contact-link";
+import type { LegalProseProps } from "../legal-prose";
 import { PUBLISHER } from "../publisher";
+import { ContactLink } from "./contact-link";
 
 const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
 
-export function PrivacyPolicyBody(): ReactElement {
+export function PrivacyPolicyBody({ contactEmail, PageLink }: LegalProseProps) {
   return (
-    <div className="flex flex-col gap-6">
+    <>
       <section className="flex flex-col gap-3">
         <TypographyH2>Qui traite vos données</TypographyH2>
         <TypographyP>
           Le responsable du traitement est {PUBLISHER.legalName}, {PUBLISHER.status}, SIREN{" "}
           {PUBLISHER.siren}, {PUBLISHER.address}. Pour toute question sur vos données ou pour
-          exercer vos droits, écrivez à <ContactLink />. Ses coordonnées complètes sont dans les{" "}
-          <TextLink asChild>
-            <Link to="/legal/notice">mentions légales</Link>
-          </TextLink>
-          .
+          exercer vos droits, écrivez à <ContactLink email={contactEmail} />. Ses coordonnées
+          complètes sont dans les <PageLink page="notice">mentions légales</PageLink>.
         </TypographyP>
       </section>
 
@@ -217,17 +213,18 @@ export function PrivacyPolicyBody(): ReactElement {
         <TypographyP>
           Google, Anthropic, Resend, Vercel, Neon et Cloudflare traitent des données pour notre
           compte ; Cloudflare gère le nom de domaine et transfère les messages écrits à l'adresse de
-          contact, sans recevoir les données de l'application. Les fonctions de l'API et la base de
-          données sont hébergées dans l'Union européenne, à Francfort. Les fichiers de l'application
-          et du site sont servis par le réseau mondial de Vercel, depuis son point le plus proche de
-          vous, et chaque requête vers l'API entre par ce réseau avant d'atteindre Francfort. Ces
+          contact, sans recevoir les données de l'application. Nous choisissons la région européenne
+          de chaque prestataire qui en propose une : les fonctions de l'API et la base de données
+          sont hébergées dans l'Union européenne, à Francfort, et les e-mails partent d'Irlande,
+          même si Resend conserve ses journaux d'envoi aux États-Unis. Google, Anthropic et
+          Cloudflare ne proposent pas de région européenne pour les services utilisés : ils traitent
+          ces données aux États-Unis ou sur leur réseau mondial. Les fichiers de l'application et du
+          site sont servis par le réseau mondial de Vercel, depuis son point le plus proche de vous,
+          et chaque requête vers l'API entre par ce réseau avant d'atteindre Francfort. Ces
           prestataires sont établis aux États-Unis, Neon par sa société mère Databricks : les
           transferts reposent sur le cadre EU-US Data Privacy Framework ou sur les clauses
           contractuelles types de la Commission européenne. La liste à jour est dans le{" "}
-          <TextLink asChild>
-            <Link to="/legal/sub-processors">registre des sous-traitants</Link>
-          </TextLink>
-          .
+          <PageLink page="subProcessors">registre des sous-traitants</PageLink>.
         </TypographyP>
       </section>
 
@@ -308,11 +305,8 @@ export function PrivacyPolicyBody(): ReactElement {
           Vous disposez des droits d'accès, de rectification, d'effacement, de limitation,
           d'opposition et de portabilité. La suppression du compte et l'opposition à la lecture des
           annonces par l'IA se font dans Réglages ; pour les autres droits, écrivez à{" "}
-          <ContactLink />. Vous pouvez aussi saisir la CNIL (cnil.fr). Le détail est sur la page{" "}
-          <TextLink asChild>
-            <Link to="/legal/data-rights">vos droits sur vos données</Link>
-          </TextLink>
-          .
+          <ContactLink email={contactEmail} />. Vous pouvez aussi saisir la CNIL (cnil.fr). Le
+          détail est sur la page <PageLink page="dataRights">vos droits sur vos données</PageLink>.
         </TypographyP>
       </section>
 
@@ -321,11 +315,7 @@ export function PrivacyPolicyBody(): ReactElement {
         <TypographyP>
           Les échanges sont chiffrés (HTTPS) et les jetons Google sont chiffrés en base
           (XChaCha20-Poly1305). L'application ne dépose que les cookies nécessaires à la connexion,
-          détaillés sur la page{" "}
-          <TextLink asChild>
-            <Link to="/legal/cookies">cookies</Link>
-          </TextLink>
-          .
+          détaillés sur la page <PageLink page="cookies">cookies</PageLink>.
         </TypographyP>
       </section>
 
@@ -335,63 +325,6 @@ export function PrivacyPolicyBody(): ReactElement {
           Nous vous prévenons par e-mail avant tout changement important de cette politique.
         </TypographyP>
       </section>
-    </div>
-  );
-}
-
-export function TermsBody(): ReactElement {
-  return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <TypographyH2>Le service</TypographyH2>
-        <TypographyP>
-          L'application rassemble les échéances scolaires de vos enfants à partir de leur compte
-          Google Classroom et vous alerte avant chacune d'elles. Elle est gratuite et ne lit
-          Classroom qu'en lecture seule.
-        </TypographyP>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <TypographyH2>Votre compte</TypographyH2>
-        <TypographyP>
-          Vous vous connectez avec votre compte Google. Vous ne liez que les comptes d'enfants dont
-          vous êtes parent ou représentant légal.
-        </TypographyP>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <TypographyH2>Fiabilité des échéances</TypographyH2>
-        <TypographyP>
-          Les dates des annonces sont extraites automatiquement et peuvent être fausses : une
-          échéance douteuse est marquée « à vérifier ». Classroom et les enseignants restent la
-          référence. Une alerte peut aussi arriver en retard ou pas du tout (téléphone éteint,
-          notifications bloquées, panne d'un prestataire) : l'application vous aide, elle ne
-          remplace pas votre vigilance.
-        </TypographyP>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <TypographyH2>Disponibilité et responsabilité</TypographyH2>
-        <TypographyP>
-          Nous faisons notre possible pour que le service fonctionne, sans garantie de
-          disponibilité. Notre responsabilité ne peut être engagée pour une échéance manquée.
-        </TypographyP>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <TypographyH2>Fin d'utilisation</TypographyH2>
-        <TypographyP>
-          Vous pouvez retirer un enfant ou supprimer votre compte à tout moment depuis
-          l'application. Nous pouvons suspendre un compte utilisé de façon abusive.
-        </TypographyP>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <TypographyH2>Droit applicable et contact</TypographyH2>
-        <TypographyP>
-          Ces conditions relèvent du droit français. Pour toute question : <ContactLink />.
-        </TypographyP>
-      </section>
-    </div>
+    </>
   );
 }

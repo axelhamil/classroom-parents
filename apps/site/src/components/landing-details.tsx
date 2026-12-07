@@ -1,6 +1,13 @@
 import type { frCatalog } from "@packages/i18n";
 import { IconTile } from "@packages/ui/components/ui/icon-tile";
-import { AlertsOnIcon, FamilyIcon, ReadOnlyIcon } from "@packages/ui/components/ui/icons";
+import {
+  AccountIcon,
+  AlertsOnIcon,
+  FamilyIcon,
+  NeverIcon,
+  ReadClassroomIcon,
+  ReadOnlyIcon,
+} from "@packages/ui/components/ui/icons";
 import {
   LandingAction,
   LandingFaq,
@@ -13,6 +20,7 @@ import {
   LandingSheet,
 } from "@packages/ui/components/ui/landing";
 import { TextLink } from "@packages/ui/components/ui/text-link";
+import { TypographyP } from "@packages/ui/components/ui/typography";
 import { GoogleCta } from "./google-cta";
 import { SCHOOL_GUIDE_PATH } from "./school-admin-guide";
 
@@ -21,6 +29,15 @@ const PROOFS = [
   { key: "alerts", icon: AlertsOnIcon },
   { key: "readOnly", icon: ReadOnlyIcon },
 ] as const;
+
+const GOOGLE_DATA_USES = [
+  { key: "signIn", icon: AccountIcon },
+  { key: "classroom", icon: ReadClassroomIcon },
+  { key: "neverWrite", icon: ReadOnlyIcon },
+  { key: "neverSell", icon: NeverIcon },
+] as const;
+
+const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
 
 export const FAQ_QUESTIONS = ["blocked", "data", "deletion"] as const;
 
@@ -67,6 +84,25 @@ export function LandingDetails({ copy, signInUrl, privacyUrl }: LandingDetailsPr
             </LandingFaqItem>
           ))}
         </LandingFaq>
+      </LandingSection>
+
+      <LandingSection span="wide" aria-labelledby="google-data-title">
+        <LandingSectionTitle id="google-data-title">{copy.googleData.title}</LandingSectionTitle>
+        <LandingList className="lg:grid lg:grid-cols-2">
+          {GOOGLE_DATA_USES.map(({ key, icon: Icon }) => (
+            <li key={key}>
+              <IconTile>
+                <Icon aria-hidden />
+              </IconTile>
+              {copy.googleData[key]}
+            </li>
+          ))}
+        </LandingList>
+        <TypographyP className="max-w-measure">{copy.googleData.limitedUse}</TypographyP>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <TextLink href={privacyUrl}>{copy.googleData.privacyLink}</TextLink>
+          <TextLink href={GOOGLE_USER_DATA_POLICY}>{copy.googleData.policyLink}</TextLink>
+        </div>
       </LandingSection>
 
       <LandingSection span="closing" aria-labelledby="closing-title">

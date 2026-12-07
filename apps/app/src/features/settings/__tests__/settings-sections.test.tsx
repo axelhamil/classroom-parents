@@ -68,8 +68,8 @@ describe("settings sections", () => {
     stubApi(byRoute({ "GET /push/status": () => json({ live: 1 }) }));
     await renderAppAt("/settings/help");
 
-    const contact = await screen.findByRole("link", { name: /contact@example\.com/ });
-    expect(contact.getAttribute("href")).toBe("mailto:contact@example.com");
+    const contact = await screen.findByRole("link", { name: /contact@keepupkids\.com/ });
+    expect(contact.getAttribute("href")).toBe("mailto:contact@keepupkids.com");
   });
 
   it("given the settings search, when the parent types « vacances » and picks the school calendar, then the region section opens on it", async () => {

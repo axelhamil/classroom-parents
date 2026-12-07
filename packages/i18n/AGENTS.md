@@ -21,7 +21,7 @@ src/
 3. **A locale value is narrowed at the boundary with `toLocale`** (DB column, session payload, JSON body), never a local `isLocale(x) ? x : DEFAULT` ternary. A new locale is a new entry in `LOCALES`, a new catalog folder and a branch in `loadCatalog`, together.
 4. **One fresh i18next instance per use, never a shared singleton, on the server.** **Why**: the email worker renders for many recipients in sequence, a shared mutable `language` would leak one recipient's locale into the next message. 
 5. **Dynamic parts are `{{placeholders}}`, formatted by the caller.** Dates and numbers are never pre-formatted into a value; a key is a sentence a translator can read alone.
-6. **Prose that is legally per-locale content** (policy bodies) is not in these catalogs; the exceptions are listed in `apps/app/CLAUDE.md`.
+6. **Prose that is legally per-locale content** (policy bodies) is not in these catalogs: it lives in `@packages/legal`; the exceptions are listed in `apps/app/CLAUDE.md`.
 
 ## Commands
 

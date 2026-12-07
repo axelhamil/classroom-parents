@@ -16,6 +16,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@packages/classroom-scopes": "workspace:*",
     "@packages/i18n": "workspace:*",
+    "@packages/legal": "workspace:*",
     "@packages/ui": "workspace:*",
     "@packages/web-kit": "workspace:*",
     "@tailwindcss/vite": "^4.3.3",

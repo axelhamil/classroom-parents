@@ -1,3 +1,4 @@
+/** The publisher named by the legal notice and the privacy policy (LCEN 6-III). */
 export const PUBLISHER = {
   legalName: "HAMILCARO AXEL",
   status: "Entrepreneur individuel (EI), micro-entreprise",
@@ -8,6 +9,7 @@ export const PUBLISHER = {
   publicationDirector: "Axel Hamilcaro",
 } as const;
 
+/** The host the legal notice must name (LCEN 6-III). */
 export const HOST = {
   name: "Vercel Inc.",
   address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",

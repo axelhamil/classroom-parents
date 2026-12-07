@@ -5,6 +5,7 @@ import { BrandLink, BrandMark } from "@packages/ui/components/ui/brand-link";
 import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
 import { cn } from "@packages/ui/libs/utils.js";
 import { THEME_COLORS } from "@packages/web-kit/theme/theme-colors";
+import { LEGAL_FOOTER_LINKS } from "../components/legal-pages";
 import { SiteFooter } from "../components/site-footer";
 import { ThemeToggle } from "../components/theme-toggle";
 import { env } from "../env";
@@ -28,16 +29,6 @@ const {
 const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, "");
 const canonical = new URL(cleanPath, env.PUBLIC_SITE_URL).href;
 const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
-const legal = common.legal.routes;
-const legalLinks = [
-  { path: "/legal/notice", label: legal.notice },
-  { path: "/legal/data-rights", label: legal.dataRights },
-  { path: "/legal/privacy-policy", label: legal.privacyPolicy },
-  { path: "/legal/terms", label: legal.terms },
-  { path: "/legal/sub-processors", label: legal.subProcessors },
-  { path: "/legal/accessibility", label: legal.accessibility },
-  { path: "/legal/cookies", label: legal.cookies },
-].map(({ path, label }) => ({ href: new URL(path, env.PUBLIC_APP_URL).href, label }));
 ---
 
 <!doctype html>
@@ -92,6 +83,6 @@ const legalLinks = [
       />
     </header>
     <slot />
-    <SiteFooter label={common.legalFooter.ariaLabel} links={legalLinks} />
+    <SiteFooter label={common.legalFooter.ariaLabel} links={LEGAL_FOOTER_LINKS} />
   </body>
 </html>

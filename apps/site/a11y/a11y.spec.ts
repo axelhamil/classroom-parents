@@ -4,6 +4,13 @@ import { expect, test } from "@playwright/test";
 const PAGES: readonly AuditedPage[] = [
   { name: "landing", path: "/" },
   { name: "school administrator guide", path: "/ecoles" },
+  { name: "legal notice", path: "/legal/notice" },
+  { name: "data rights", path: "/legal/data-rights" },
+  { name: "privacy policy", path: "/legal/privacy-policy" },
+  { name: "terms", path: "/legal/terms" },
+  { name: "sub-processors", path: "/legal/sub-processors" },
+  { name: "accessibility statement", path: "/legal/accessibility" },
+  { name: "cookies policy", path: "/legal/cookies" },
   { name: "not found", path: "/no-such-page" },
 ];
 
@@ -59,6 +66,28 @@ test.describe("without JavaScript", () => {
     await page.goto("/ecoles");
 
     await expect(page.getByText(/\.apps\.googleusercontent\.com$/)).toBeVisible();
+  });
+
+  test("names the app and says how it uses Google data, as Google's brand check reads it", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("KeepUpKids");
+    const googleData = page.getByRole("region", { name: /données Google/ });
+    await expect(googleData).toContainText("lecture seule");
+    await expect(
+      googleData.getByRole("link", { name: /politique de confidentialité/ }),
+    ).toHaveAttribute("href", "/legal/privacy-policy");
+  });
+
+  test("serves the privacy policy text on the site's own domain", async ({ page }) => {
+    await page.goto("/legal/privacy-policy");
+
+    await expect(
+      page.getByRole("heading", { name: "Données reçues des API Google" }),
+    ).toBeVisible();
+    await expect(page.getByText(/Limited Use requirements/)).toBeVisible();
   });
 
   test("shows the product sample in its final state", async ({ page }) => {
