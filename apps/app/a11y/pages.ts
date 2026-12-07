@@ -27,7 +27,7 @@ export const AUTHENTICATED_PAGES: readonly AuditedPage[] = [
   { name: "settings, account", path: "/settings/account" },
   { name: "settings, privacy", path: "/settings/privacy" },
   { name: "settings, help", path: "/settings/help" },
-  { name: "history", path: "/?tab=history", prepare: stubChildrenApi },
+  { name: "history, empty", path: "/?tab=history", prepare: stubChildrenApi },
   { name: "calendar, week", path: "/?view=week", prepare: stubChildrenApi },
   { name: "calendar, month", path: "/?view=month", prepare: stubChildrenApi },
   { name: "school help", path: "/aide/ecole", prepare: stubChildrenApi },
@@ -65,4 +65,5 @@ export const RUNNING_TEXT_PAGES: ReadonlyMap<string, string> = new Map([
   ["sub-processors", "legal prose at the reading measure"],
   ["not found", "a lone message under its icon"],
   ["not found (signed in)", "a lone message under its icon"],
+  ["history, empty", "a lone message beside its filters; its list is gated with past deadlines"],
 ]);
