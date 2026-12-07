@@ -1,8 +1,11 @@
 name: Database backup
 
-# Neon Free restores only the last 6 hours: one encrypted dump a day, kept 30 days, so a bad
-# migration or a wrong wipe noticed later can still be undone. The dump never touches the
-# disk in clear: pg_dump streams straight into gpg. Restore: docs/DEPLOY.md, step 15.
+# Neon Free restores only the last 6 hours: one encrypted dump a day, so a bad migration or
+# a wrong wipe noticed later can still be undone. Stored in Europe, on Cloudflare R2 with the
+# EU jurisdiction (GitHub artifacts have no guaranteed region); the bucket's lifecycle rule
+# deletes objects after 30 days. The dump never touches the disk in clear: pg_dump streams
+# straight into gpg. Every location comes from the repository's variables and secrets, so the
+# bucket can move to another account without a change here. Restore: docs/DEPLOY.md, step 15.
 on:
   schedule:
     - cron: "17 2 * * *"
@@ -16,9 +19,13 @@ concurrency:
 
 jobs:
   backup:
-    name: Encrypted pg_dump
+    name: Encrypted pg_dump to R2
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
+    env:
+      R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+      R2_BUCKET: ${{ vars.R2_BUCKET }}
 
     steps:
       - name: Dump and encrypt
@@ -33,24 +40,39 @@ jobs:
             echo "::error::Set the secrets DATABASE_URL_DIRECT and BACKUP_PASSPHRASE (docs/DEPLOY.md, step 15)."
             exit 1
           fi
-          name="backup-$(date -u +%Y-%m-%dT%H%MZ).dump.gpg"
           docker run --rm --env DATABASE_URL_DIRECT postgres:18-alpine \
             sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL_DIRECT"' \
             | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
-                --symmetric --cipher-algo AES256 --output "$name" 3<<<"$BACKUP_PASSPHRASE"
-          size=$(stat -c %s "$name")
+                --symmetric --cipher-algo AES256 --output backup.dump.gpg 3<<<"$BACKUP_PASSPHRASE"
+          size=$(stat -c %s backup.dump.gpg)
           if [ "$size" -lt 1024 ]; then
             echo "::error::The encrypted dump is $size bytes, too small to hold the schema."
             exit 1
           fi
-          echo "BACKUP_FILE=$name" >> "$GITHUB_ENV"
-          echo "encrypted dump: $name, $size bytes"
+          echo "encrypted dump: $size bytes"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.BACKUP_FILE }}
-          path: ${{ env.BACKUP_FILE }}
-          retention-days: 30
-          if-no-files-found: error
-          # Already compressed by pg_dump and encrypted: zipping it again gains nothing.
-          compression-level: 0
+      - name: Upload to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          # Required by the client, ignored by R2.
+          AWS_DEFAULT_REGION: auto
+        # The key carries the time, not only the day: a manual run after a bad migration must
+        # not overwrite the good dump of that night. The uploaded size is read back so a
+        # truncated upload fails the run.
+        run: |
+          set -euo pipefail
+          if [ -z "$R2_ENDPOINT" ] || [ -z "$R2_BUCKET" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::Set the variables R2_ENDPOINT, R2_BUCKET and the secrets R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (docs/DEPLOY.md, step 15)."
+            exit 1
+          fi
+          key="db/$(date -u +%Y-%m-%dT%H%MZ).dump.gpg"
+          aws s3 cp backup.dump.gpg "s3://$R2_BUCKET/$key" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          stored=$(aws s3api head-object --bucket "$R2_BUCKET" --key "$key" \
+            --endpoint-url "$R2_ENDPOINT" --query ContentLength --output text)
+          local_size=$(stat -c %s backup.dump.gpg)
+          if [ "$stored" != "$local_size" ]; then
+            echo "::error::R2 holds $stored bytes for $key, the dump has $local_size."
+            exit 1
+          fi
+          echo "stored $key, $stored bytes"

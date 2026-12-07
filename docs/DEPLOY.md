@@ -176,24 +176,35 @@ A tick whose jobs failed does not refresh the heartbeat, so a clock that runs bu
 
 ## 15. Backups
 
-Neon Free restores only the last 6 hours. `.github/workflows/backup.yml` runs `pg_dump` (Postgres 18 client) on `DATABASE_URL_DIRECT` every night at 02:17 UTC, streams it into `gpg` (AES-256, symmetric) and keeps it 30 days as a workflow artifact. The passphrase never goes anywhere else: keep it in a password manager, a lost passphrase is a lost backup.
+Neon Free restores only the last 6 hours. `.github/workflows/backup.yml` runs `pg_dump` (Postgres 18 client) on `DATABASE_URL_DIRECT` every night at 02:17 UTC, streams it into `gpg` (AES-256, symmetric) and uploads it to a Cloudflare R2 bucket created with the **EU jurisdiction**, as `db/<YYYY-MM-DDTHHMMZ>.dump.gpg`. Why R2 and not a workflow artifact: an artifact's region is not guaranteed, the bucket's is. The passphrase never goes anywhere else: keep it in a password manager, a lost passphrase is a lost backup.
+
+1. Cloudflare, R2, Create bucket, location **Jurisdiction: European Union**. Its S3 endpoint is then `https://<account id>.eu.r2.cloudflarestorage.com`.
+2. Bucket, Settings, Object lifecycle rules: delete objects after 30 days (the workflow keeps no retention logic of its own).
+3. R2, Manage API tokens, create a token with **Object Read & Write** on that bucket only.
+4. Repository variables and secrets; the workflow reads nothing else, so moving the bucket to another account is only these four values:
 
 ```sh
-gh secret set DATABASE_URL_DIRECT   # the direct string of step 2
-gh secret set BACKUP_PASSPHRASE     # openssl rand -base64 32, also in your password manager
-gh workflow run backup.yml          # first run by hand: green, one artifact
+gh variable set R2_ENDPOINT --body "https://<account id>.eu.r2.cloudflarestorage.com"
+gh variable set R2_BUCKET --body "<bucket>"
+gh secret set R2_ACCESS_KEY_ID          # the token's access key id
+gh secret set R2_SECRET_ACCESS_KEY      # the token's secret access key
+gh secret set DATABASE_URL_DIRECT       # the direct string of step 2
+gh secret set BACKUP_PASSPHRASE         # openssl rand -base64 32, also in your password manager
+gh workflow run backup.yml              # first run by hand: green, one object under db/
 ```
 
-**Restore** into a new database, never over the live one, then point the api at it once checked:
+**Restore** into a new database, never over the live one, then point the api at it once checked. With the same four R2 values and the passphrase in the shell (`aws` CLI v2, or `docker run --rm -v "$PWD":/aws -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION amazon/aws-cli` in its place):
 
 ```sh
-gh run download <run id> --name <artifact name>            # Actions, Database backup, the run of the day wanted
-createdb restore_<date>                                    # or a new Neon branch or database
-gpg --batch --pinentry-mode loopback --passphrase-fd 3 --decrypt backup-*.dump.gpg 3<<<"$BACKUP_PASSPHRASE" \
+export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID" AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY" AWS_DEFAULT_REGION=auto
+aws s3 ls "s3://$R2_BUCKET/db/" --endpoint-url "$R2_ENDPOINT"                       # pick the dump wanted
+aws s3 cp "s3://$R2_BUCKET/db/<YYYY-MM-DDTHHMMZ>.dump.gpg" backup.dump.gpg --endpoint-url "$R2_ENDPOINT"
+createdb restore_<date>                                                             # or a new Neon branch or database
+gpg --batch --pinentry-mode loopback --passphrase-fd 3 --decrypt backup.dump.gpg 3<<<"$BACKUP_PASSPHRASE" \
   | docker run --rm -i postgres:18-alpine pg_restore --no-owner --no-privileges --exit-on-error --dbname "$RESTORE_URL"
 ```
 
-Compare the row counts of the main tables (`user`, `child_account`, `event`, `alert`) with what you expect, then swap `DATABASE_URL` and `DATABASE_URL_DIRECT` in the api project and redeploy. Rows written after the dump are lost: check `outbox_event` for what happened since. Tested on a local copy: every table restored with the same row counts.
+Compare the row counts of the main tables (`user`, `child_account`, `event`, `alert`) with what you expect, then swap `DATABASE_URL` and `DATABASE_URL_DIRECT` in the api project and redeploy. Rows written after the dump are lost: check `outbox_event` for what happened since. Tested end to end against the bucket: upload, size read back, identical download, every table restored with the same row counts.
 
 ## Test Classroom (demo domain)
 
