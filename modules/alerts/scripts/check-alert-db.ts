@@ -9,7 +9,9 @@
  * and revoking a device's session removes that device's push alerts while an expired session keeps them.
  * A reminder read back keeps the instant it was planned at, and a parent who moves from Paris to
  * Montreal gets the reminder "the day before at 18:00" replanned at 18:00 in Montreal once the
- * preference event is handled. The dispatchers claim only the alerts of the parents this run creates, so another writer on the
+ * preference event is handled. A parent editing the reminders while one is being sent, even inside
+ * the quiet hours, gets it once, and a Sunday digest leased on the run's clock is not claimed twice
+ * when that clock is far from the database's. The dispatchers claim only the alerts of the parents this run creates, so another writer on the
  * same database (a demo seed, a second run) neither fails the counts nor gets its alerts sent.
  */
 
@@ -44,6 +46,7 @@ import { DrizzleOutboxRepository } from "@packages/outbox/drizzle-outbox.reposit
 import { alert } from "../schemas/alert.schema";
 import { pushSubscription } from "../schemas/push-subscription.schema";
 import { alertEventReminders } from "../schemas/reminder-settings.schema";
+import { alertWeeklyDigest } from "../schemas/weekly-digest.schema";
 import { DISPATCH_BATCH, DISPATCH_LEASE_SECONDS } from "../src/application/config/dispatch-budget";
 import { onParentTimeZoneChanged } from "../src/application/event-handlers/on-parent-time-zone-changed";
 import type {
@@ -72,6 +75,7 @@ import {
 } from "../src/infrastructure/repositories/drizzle-alert.repository";
 import { DrizzlePushSubscriptionRepository } from "../src/infrastructure/repositories/drizzle-push-subscription.repository";
 import { DrizzleReminderSettingsRepository } from "../src/infrastructure/repositories/drizzle-reminder-settings.repository";
+import { DrizzleWeeklyDigestRepository } from "../src/infrastructure/repositories/drizzle-weekly-digest.repository";
 import { probeReminderMigration } from "./reminder-migration-probe";
 
 const DUE = 200;
@@ -989,6 +993,28 @@ run(async () => {
       statuses: takenStatuses,
       trouble: takenTrouble.map(({ type }) => type),
     },
+  );
+
+  const reader = await seedFamily("digest-lease");
+  const runClock = new Date("2030-10-27T17:05:00.000Z");
+  await db.insert(alertWeeklyDigest).values({
+    userId: reader.userId,
+    weekStart: "2030-10-28",
+    expiresAt: new Date("2030-10-27T23:00:00.000Z"),
+    nextAttemptAt: new Date("2030-10-27T17:00:00.000Z"),
+  });
+  const digestClaims = new DrizzleWeeklyDigestRepository(
+    instrumentation,
+    eq(alertWeeklyDigest.userId, reader.userId),
+  );
+  const firstClaim = await digestClaims.claimDue(runClock, DISPATCH_BATCH, DISPATCH_LEASE_SECONDS);
+  const secondClaim = await digestClaims.claimDue(runClock, DISPATCH_BATCH, DISPATCH_LEASE_SECONDS);
+  const claimedCount = (claim: typeof firstClaim) =>
+    claim.isSuccess ? claim.getValue().length : -1;
+  await step(
+    "a Sunday digest one instance holds is not claimed by another on the same run clock, however far it is from the database clock",
+    claimedCount(firstClaim) === 1 && claimedCount(secondClaim) === 0,
+    { first: claimedCount(firstClaim), second: claimedCount(secondClaim) },
   );
 
   const hiddenByDefault = await pushService.lockScreen(d.userId);
