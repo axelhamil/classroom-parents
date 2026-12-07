@@ -1,6 +1,6 @@
+import { SUB_PROCESSORS } from "@packages/legal/sub-processors";
 import { describe, expect, it } from "vitest";
 import { SUB_PROCESSOR_KEYS } from "../../../shared/sub-processor-labels";
-import { SUB_PROCESSORS } from "../../../shared/sub-processors.config";
 
 describe("SUB_PROCESSOR_KEYS", () => {
   // `satisfies Record<SubProcessorId, …>` proves every id has a pair of keys.

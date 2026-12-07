@@ -1,0 +1,57 @@
+import { TypographyH2, TypographyList, TypographyP } from "@packages/ui/components/ui/typography";
+import type { LegalProseProps } from "../legal-prose";
+import { ContactLink } from "./contact-link";
+
+export function DataRightsBody({ contactEmail, PageLink }: LegalProseProps) {
+  return (
+    <>
+      <section className="flex flex-col gap-3">
+        <TypographyH2>Retirer un enfant</TypographyH2>
+        <TypographyP>
+          Depuis l'écran Enfants, retirez le compte d'un enfant : nous révoquons auprès de Google
+          l'accès qu'il avait donné, supprimons ses jetons, puis effaçons ses cours, ses échéances
+          et leurs alertes. C'est immédiat et définitif.
+        </TypographyP>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <TypographyH2>Supprimer votre compte (article 17)</TypographyH2>
+        <TypographyP>
+          Depuis Réglages, demandez la suppression de votre compte. Par sécurité, une connexion
+          Google de moins de 24 heures est demandée. La suppression prend effet après un délai de 7
+          jours, pendant lequel vous pouvez l'annuler depuis l'application.
+        </TypographyP>
+        <TypographyP>À l'issue de ce délai, nous effaçons définitivement :</TypographyP>
+        <TypographyList>
+          <li>votre compte, vos sessions et vos réglages ;</li>
+          <li>les comptes de vos enfants, après révocation de leurs accès Google ;</li>
+          <li>toutes les échéances, leurs corrections et leurs alertes ;</li>
+          <li>les abonnements aux notifications de vos appareils ;</li>
+          <li>l'historique interne des événements liés à votre compte.</li>
+        </TypographyList>
+        <TypographyP>
+          Rien n'est anonymisé ni gardé à part : seul l'e-mail qui confirme la suppression est
+          envoyé, puis effacé sous 7 jours.
+        </TypographyP>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <TypographyH2>Accès, rectification, portabilité et autres droits</TypographyH2>
+        <TypographyP>
+          Vous pouvez corriger une échéance directement dans l'application. Pour obtenir une copie
+          de vos données, les faire rectifier, limiter ou vous opposer à un traitement, écrivez à{" "}
+          <ContactLink email={contactEmail} />. Nous répondons sous un mois.
+        </TypographyP>
+        <TypographyP>
+          Si notre réponse ne vous satisfait pas, vous pouvez saisir la CNIL (cnil.fr).
+        </TypographyP>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <TypographyH2>Pages liées</TypographyH2>
+        <PageLink page="privacyPolicy">Politique de confidentialité</PageLink>
+        <PageLink page="subProcessors">Registre des sous-traitants</PageLink>
+      </section>
+    </>
+  );
+}

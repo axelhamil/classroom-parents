@@ -150,9 +150,7 @@ export default {
       subtitle: "Uniquement les cookies nécessaires · Dernière mise à jour : 10 novembre 2026",
       tableCaption: "Cookies déposés par l'application",
       table: {
-        name: "Nom",
         provider: "Fournisseur",
-        purpose: "Finalité",
         retention: "Conservation",
       },
     },
@@ -169,8 +167,6 @@ export default {
       subtitle: "RGPD article 28 · Dernière mise à jour : 7 décembre 2026",
       tableCaption: "Prestataires qui traitent des données pour faire fonctionner le service",
       table: {
-        name: "Nom",
-        purpose: "Finalité",
         region: "Région / base de transfert",
         dpa: "Accord de traitement",
       },

@@ -11,8 +11,8 @@ export default {
     audience: "Parents d'élèves",
   },
   cta: "Continuer avec Google",
-  headline: "Les échéances scolaires de vos enfants, sans en oublier une.",
-  lead: "Contrôles, devoirs, sorties et papiers à signer, lus dans Google Classroom, avec une alerte avant chacun.",
+  headline: "KeepUpKids : les échéances scolaires de vos enfants, sans en oublier une.",
+  lead: "Une application gratuite pour les parents. Elle lit le Google Classroom de chaque enfant, range contrôles, devoirs, sorties et papiers à signer dans une même semaine, et vous alerte avant chacun.",
   readOnly: "Lecture seule : l'application n'écrit jamais dans Classroom.",
   sample: {
     week: "Cette semaine",
@@ -33,6 +33,20 @@ export default {
     family: "Tous vos enfants et toutes leurs classes dans une seule semaine.",
     alerts: "Une alerte sur votre téléphone avant chaque échéance, à l'heure que vous choisissez.",
     readOnly: "Rien n'est écrit dans Classroom, aucune note gardée, aucune publicité.",
+  },
+  googleData: {
+    title: "Ce que KeepUpKids fait de vos données Google",
+    signIn:
+      "Connexion avec Google : votre nom, votre adresse e-mail et votre photo servent à créer votre compte.",
+    classroom:
+      "Google Classroom, en lecture seule : les cours de chaque enfant, les annonces de ses enseignants et ses devoirs, pour lister ses échéances et vous envoyer un rappel avant chacune.",
+    neverWrite: "Rien n'est jamais écrit, publié ni modifié dans Classroom.",
+    neverSell:
+      "Ces données ne sont ni vendues, ni utilisées pour de la publicité, ni pour entraîner des modèles d'intelligence artificielle.",
+    limitedUse:
+      "L'utilisation et le transfert à toute autre application des informations reçues des API Google respectent la Google API Services User Data Policy, y compris ses exigences d'usage limité (Limited Use).",
+    policyLink: "Lire la Google API Services User Data Policy",
+    privacyLink: "Lire notre politique de confidentialité",
   },
   faq: {
     title: "Questions fréquentes",
@@ -56,6 +70,22 @@ export default {
   },
   closing: {
     title: "Prêt pour la semaine qui vient ?",
+  },
+  legalPages: {
+    notice:
+      "Mentions légales de KeepUpKids : éditeur, directeur de la publication, hébergeur et contact.",
+    dataRights:
+      "Vos droits sur les données traitées par KeepUpKids : retirer un enfant, supprimer votre compte, obtenir une copie de vos données.",
+    privacyPolicy:
+      "Politique de confidentialité de KeepUpKids : données Google Classroom lues en lecture seule, finalités, sous-traitants, durées de conservation et vos droits.",
+    terms:
+      "Conditions d'utilisation de KeepUpKids, l'application gratuite qui lit Google Classroom pour prévenir les parents avant chaque échéance scolaire.",
+    subProcessors:
+      "Registre des sous-traitants de KeepUpKids : chaque prestataire qui traite des données, sa finalité, sa région et son accord de traitement.",
+    accessibility:
+      "Déclaration d'accessibilité de KeepUpKids : état de conformité au RGAA 4.1 et aux WCAG 2.1 niveau AA, et comment nous signaler un problème.",
+    cookies:
+      "Cookies déposés par KeepUpKids : seulement ceux nécessaires à la connexion, sans mesure d'audience ni publicité.",
   },
   schools: {
     meta: {

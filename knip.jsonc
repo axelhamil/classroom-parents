@@ -47,6 +47,10 @@
       "entry": ["src/index.ts"],
       "project": ["src/**/*.ts"]
     },
+    "packages/legal": {
+      "entry": ["src/**/*.ts", "src/**/*.tsx"],
+      "project": ["src/**/*.ts", "src/**/*.tsx"]
+    },
     "packages/classroom-scopes": {
       "project": ["src/**/*.ts"]
     },

@@ -1,5 +1,6 @@
 ---
 import { frCatalog } from "@packages/i18n";
+import { LEGAL_PAGE_PATHS } from "@packages/legal/legal-pages";
 import { LandingHero } from "@packages/ui/components/ui/landing";
 import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
 import { cn } from "@packages/ui/libs/utils.js";
@@ -13,7 +14,7 @@ import SiteLayout from "../layouts/site-layout.astro";
 
 const { common, site } = frCatalog;
 const signInUrl = new URL("/login?start=google", env.PUBLIC_APP_URL).href;
-const privacyUrl = new URL("/legal/privacy-policy", env.PUBLIC_APP_URL).href;
+
 const jsonLd = JSON.stringify(structuredData(env.PUBLIC_SITE_URL)).replaceAll("<", "\\u003c");
 ---
 
@@ -30,6 +31,6 @@ const jsonLd = JSON.stringify(structuredData(env.PUBLIC_SITE_URL)).replaceAll("<
         deadlines={SAMPLE_DEADLINES}
       />
     </LandingHero>
-    <LandingDetails copy={site} signInUrl={signInUrl} privacyUrl={privacyUrl} />
+    <LandingDetails copy={site} signInUrl={signInUrl} privacyUrl={LEGAL_PAGE_PATHS.privacyPolicy} />
   </main>
 </SiteLayout>

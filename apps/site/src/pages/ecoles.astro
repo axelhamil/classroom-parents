@@ -1,5 +1,6 @@
 ---
 import { frCatalog } from "@packages/i18n";
+import { LEGAL_PAGE_PATHS } from "@packages/legal/legal-pages";
 import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
 import { cn } from "@packages/ui/libs/utils.js";
 import { ClientIdCopy } from "../components/client-id-copy";
@@ -9,8 +10,6 @@ import { env } from "../env";
 import SiteLayout from "../layouts/site-layout.astro";
 
 const { schools } = frCatalog.site;
-const privacyUrl = new URL("/legal/privacy-policy", env.PUBLIC_APP_URL).href;
-const subProcessorsUrl = new URL("/legal/sub-processors", env.PUBLIC_APP_URL).href;
 const jsonLd = JSON.stringify(
   schoolGuideStructuredData(env.PUBLIC_SITE_URL, SCHOOL_GUIDE_PATH),
 ).replaceAll("<", "\\u003c");
@@ -27,8 +26,8 @@ const jsonLd = JSON.stringify(
   <main class={cn(pageContainerVariants({ width: "full" }), "@container flex flex-col gap-6 pt-4 pb-12")}>
     <SchoolAdminGuide
       copy={schools}
-      privacyUrl={privacyUrl}
-      subProcessorsUrl={subProcessorsUrl}
+      privacyUrl={LEGAL_PAGE_PATHS.privacyPolicy}
+      subProcessorsUrl={LEGAL_PAGE_PATHS.subProcessors}
       contactEmail={env.PUBLIC_CONTACT_EMAIL}
     >
       <ClientIdCopy

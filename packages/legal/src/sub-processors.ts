@@ -16,6 +16,7 @@ export interface SubProcessor {
   dpaUrl?: string;
 }
 
+/** Every third party that processes personal data for the service, in the order the register shows them. */
 export const SUB_PROCESSORS: readonly SubProcessor[] = [
   {
     id: "google",
