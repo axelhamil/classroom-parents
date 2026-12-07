@@ -6,6 +6,7 @@ interface VercelProject extends StaticHostingConfig {
   installCommand: string;
   buildCommand: string;
   outputDirectory: string;
+  git: { deploymentEnabled: Record<string, boolean> };
 }
 
 export const config: VercelProject = {
@@ -13,5 +14,6 @@ export const config: VercelProject = {
   installCommand: "pnpm install --frozen-lockfile",
   buildCommand: "pnpm build",
   outputDirectory: "dist",
+  git: { deploymentEnabled: { "**": false, main: true } },
   ...appHosting(process.env),
 };

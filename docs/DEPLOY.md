@@ -64,7 +64,7 @@ For each: Node.js 26.x, "Include files outside the Root Directory" on (the build
 
 Set by the function itself, leave unset: `NODE_ENV` (production on a production deployment; setting it would make the install skip the build tools), `RATE_LIMIT_STORE` (forced to `postgres`), `STREAM_MAX_LIFETIME_MS` (240 s, refused above 270 s), `DATABASE_POOL_MAX` (5), `RATE_LIMIT_POOL_MAX` (2), `DATABASE_POOL_IDLE_TIMEOUT_MS` (1 s: an idle connection keeps the instance billed). `TRUSTED_PROXIES` is not read: the client address comes from the platform, never from a header.
 
-**app** and **site**, Production and Preview, read at build time; a missing required URL fails the build with its name. Then set their Branch Tracking to `main` too.
+**app** and **site**, Production (Preview too if you ever deploy one by hand), read at build time; a missing required URL fails the build with its name. Then set their Branch Tracking to `main` too.
 
 | Project | Name | Example | Required | Source |
 |---|---|---|---|---|
@@ -78,7 +78,7 @@ Set by the function itself, leave unset: `NODE_ENV` (production on a production 
 | site | `PUBLIC_GOOGLE_CLIENT_ID` | | yes | step 5, the client id the school administrators guide names |
 | site | `PUBLIC_CONTACT_EMAIL` | `contact@<domain>` | yes | the same mailbox as `VITE_CONTACT_EMAIL` |
 
-**Production and previews.** Only `main` deploys production. The api builds nothing else (`git.deploymentEnabled`) and migrates only when `VERCEL_ENV=production`, so no preview reaches the database or the migrations. App and site previews are static builds of the branch with their Preview variables: useful to review the UI and the landing, unable to sign in (see step 4).
+**Production only, no previews.** Only `main` deploys: every project sets `git.deploymentEnabled` to `{ "**": false, "main": true }` (api and site in `vercel.json`, app in `vercel.ts`), and the api migrates only when `VERCEL_ENV=production`. **Why**: CI already checks every branch, and previews used up the Hobby quota of 100 deployments a day, which once blocked a production release. A preview is deployed by hand (`vercel deploy` from the app directory) only when one is asked for.
 
 **Migrations.** On production the build checks the environment, then runs the committed migrations against `DATABASE_URL_DIRECT`, then Vercel promotes the deployment. A failed migration fails the build: production keeps the previous deployment and the schema is left as it was (the pending migrations apply in one transaction). Between the migration and the promotion, the previous deployment serves on the new schema, and after a rollback it does so for as long as it stays: every migration therefore expands and never contracts what deployed code still uses (rule 6 of `packages/drizzle/CLAUDE.md`). Fix a broken migration in a new commit; never edit one that already ran.
 
