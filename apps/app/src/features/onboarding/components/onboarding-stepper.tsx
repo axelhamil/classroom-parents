@@ -5,6 +5,7 @@ import { Progress } from "@packages/ui/components/ui/progress";
 import { Skeleton, SkeletonGroup } from "@packages/ui/components/ui/skeleton";
 import {
   Stepper,
+  StepperCard,
   StepperHeader,
   StepperPanel,
   StepperPosition,
@@ -46,18 +47,20 @@ export function OnboardingStepper(props: OnboardingStepperProps) {
 
   return (
     <Stepper asChild>
-      <main className={pageContainerVariants({ width: "full" })}>
-        <QueryState
-          query={children}
-          skeleton={
-            <SkeletonGroup label={t("stepper.progress")} className="gap-6">
-              <Skeleton className="h-11 w-full" />
-              <Skeleton className="h-64 w-full" />
-            </SkeletonGroup>
-          }
-        >
-          {(family) => <ResolvedStepper {...props} family={family} />}
-        </QueryState>
+      <main className={pageContainerVariants({ width: "step" })}>
+        <StepperCard>
+          <QueryState
+            query={children}
+            skeleton={
+              <SkeletonGroup label={t("stepper.progress")} className="gap-6">
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-64 w-full" />
+              </SkeletonGroup>
+            }
+          >
+            {(family) => <ResolvedStepper {...props} family={family} />}
+          </QueryState>
+        </StepperCard>
       </main>
     </Stepper>
   );

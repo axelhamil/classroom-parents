@@ -47,6 +47,8 @@ export const AUTHENTICATED_PAGES: readonly AuditedPage[] = [
  */
 export const WIDTH_GATE_EXEMPT: ReadonlyMap<string, string> = new Map([
   ["login", "a lone sign-in form: wider fields only stretch the eye's path"],
+  ["onboarding", "one guided step at a time in a centered card, read top to bottom"],
+  ["add a child", "the onboarding's steps, in the same centered card"],
   ["fridge planner", "the preview of a printed sheet keeps the paper's proportions"],
   ["settings", "from a tablet up it only redirects to its first section, gated below"],
 ]);
