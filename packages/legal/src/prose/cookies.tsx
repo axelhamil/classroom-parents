@@ -32,9 +32,9 @@ function CookieCard({ cookie }: CookieCardProps) {
           </h3>
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+      <CardContent className="flex flex-1 flex-col gap-3">
         <TypographyP>{cookie.purpose}</TypographyP>
-        <DescriptionList>
+        <DescriptionList className="mt-auto">
           <DescriptionItem>
             <DescriptionTerm>{copy.table.provider}</DescriptionTerm>
             <DescriptionDetails>{cookie.provider}</DescriptionDetails>
@@ -65,7 +65,7 @@ export function CookiesBody(_props: LegalProseProps) {
       <section className="flex flex-col gap-3">
         <TypographyH2>Cookies déposés</TypographyH2>
         <TypographyMuted>{copy.tableCaption}</TypographyMuted>
-        <SectionGrid>
+        <SectionGrid className="auto-rows-fr items-stretch">
           {COOKIE_INVENTORY.map((cookie) => (
             <CookieCard key={cookie.name} cookie={cookie} />
           ))}

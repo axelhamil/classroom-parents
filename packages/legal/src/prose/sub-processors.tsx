@@ -33,9 +33,9 @@ function SubProcessorCard({ subProcessor }: SubProcessorCardProps) {
           </h3>
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+      <CardContent className="flex flex-1 flex-col gap-3">
         <TypographyP>{copy[id].purpose}</TypographyP>
-        <DescriptionList>
+        <DescriptionList className="mt-auto">
           <DescriptionItem>
             <DescriptionTerm>{copy.table.region}</DescriptionTerm>
             <DescriptionDetails>{copy[id].region}</DescriptionDetails>
@@ -73,7 +73,7 @@ export function SubProcessorsBody({ contactEmail }: LegalProseProps) {
       <section className="flex flex-col gap-3">
         <TypographyH2>Sous-traitants actuels</TypographyH2>
         <TypographyMuted>{copy.tableCaption}</TypographyMuted>
-        <SectionGrid>
+        <SectionGrid className="auto-rows-fr items-stretch">
           {SUB_PROCESSORS.map((subProcessor) => (
             <SubProcessorCard key={subProcessor.id} subProcessor={subProcessor} />
           ))}
