@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/axelhamil/classroom-parents/compare/v0.3.1...v0.3.2) (2026-12-07)
+
+
+### Performance
+
+* **hosting:** cache static files and keep api answers private ([#85](https://github.com/axelhamil/classroom-parents/issues/85)) ([e7b6f08](https://github.com/axelhamil/classroom-parents/commit/e7b6f087c2abb3d64cfaff45328683ea532bfdb5))
+
 ## [0.3.1](https://github.com/axelhamil/classroom-parents/compare/v0.3.0...v0.3.1) (2026-12-07)
 
 
