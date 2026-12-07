@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/axelhamil/classroom-parents/compare/v0.2.1...v0.2.2) (2026-12-07)
+
+
+### Performance
+
+* **app:** keep the shell and the sentry sdk out of the boot chunk ([#74](https://github.com/axelhamil/classroom-parents/issues/74)) ([9bd850d](https://github.com/axelhamil/classroom-parents/commit/9bd850d8889823e226ba4fbe42295b3ce237bc90))
+
 ## [0.2.1](https://github.com/axelhamil/classroom-parents/compare/v0.2.0...v0.2.1) (2026-12-07)
 
 
