@@ -2,7 +2,7 @@ import { createI18n, frCatalog } from "@packages/i18n";
 import { TooltipProvider } from "@packages/ui/components/ui/tooltip";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
-import { renderToStaticMarkup } from "react-dom/server";
+import { prerender } from "react-dom/static";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { router } from "../router";
@@ -27,7 +27,7 @@ async function renderUnknownUrl() {
   });
   await router.load();
 
-  return renderToStaticMarkup(
+  const { prelude } = await prerender(
     <QueryClientProvider client={queryClient}>
       <I18nextProvider i18n={i18n}>
         <TooltipProvider>
@@ -36,6 +36,8 @@ async function renderUnknownUrl() {
       </I18nextProvider>
     </QueryClientProvider>,
   );
+
+  return new Response(prelude).text();
 }
 
 describe("unknown url", () => {
