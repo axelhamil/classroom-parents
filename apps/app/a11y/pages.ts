@@ -28,7 +28,7 @@ export const AUTHENTICATED_PAGES: readonly AuditedPage[] = [
   { name: "settings, account", path: "/settings/account" },
   { name: "settings, privacy", path: "/settings/privacy" },
   { name: "settings, help", path: "/settings/help" },
-  { name: "history", path: "/?tab=history", prepare: stubChildrenApi },
+  { name: "history, empty", path: "/?tab=history", prepare: stubChildrenApi },
   { name: "calendar, week", path: "/?view=week", prepare: stubChildrenApi },
   { name: "calendar, month", path: "/?view=month", prepare: stubChildrenApi },
   { name: "school help", path: "/aide/ecole", prepare: stubChildrenApi },
@@ -47,6 +47,8 @@ export const AUTHENTICATED_PAGES: readonly AuditedPage[] = [
  */
 export const WIDTH_GATE_EXEMPT: ReadonlyMap<string, string> = new Map([
   ["login", "a lone sign-in form: wider fields only stretch the eye's path"],
+  ["onboarding", "one guided step at a time in a centered card, read top to bottom"],
+  ["add a child", "the onboarding's steps, in the same centered card"],
   ["fridge planner", "the preview of a printed sheet keeps the paper's proportions"],
   ["settings", "from a tablet up it only redirects to its first section, gated below"],
 ]);
@@ -65,4 +67,5 @@ export const RUNNING_TEXT_PAGES: ReadonlyMap<string, string> = new Map([
   ["sub-processors", "legal prose at the reading measure"],
   ["not found", "a lone message under its icon"],
   ["not found (signed in)", "a lone message under its icon"],
+  ["history, empty", "a lone message beside its filters; its list is gated with past deadlines"],
 ]);

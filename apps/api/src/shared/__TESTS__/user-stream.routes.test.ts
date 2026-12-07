@@ -80,13 +80,21 @@ describe("GET /stream", () => {
     expect(frame).toContain("event: ping");
   });
 
-  it("refuses a stream beyond the per-parent cap", async () => {
+  it("given streams whose tabs left without an abort reaching the function, when the parent reloads, then the new stream is served and the oldest one ends", async () => {
     const { hub, app } = streamApp();
-    for (let i = 0; i < MAX_STREAMS_PER_USER; i++) hub.subscribe("parent", () => {});
+    const leftovers: Response[] = [];
+    for (let i = 0; i < MAX_STREAMS_PER_USER; i++) leftovers.push(await app.request("/"));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(hub.subscriberCount("parent")).toBe(MAX_STREAMS_PER_USER);
 
-    const response = await app.request("/");
+    const reloaded = new AbortController();
+    const response = await app.request("/", { signal: reloaded.signal });
+    const oldest = await new Response(leftovers[0]?.body).text();
+    reloaded.abort();
 
-    expect(response.status).toBe(429);
+    expect(response.status).toBe(200);
+    expect(oldest).toBe("");
+    expect(hub.subscriberCount("parent")).toBe(MAX_STREAMS_PER_USER);
   });
 
   it("starts listening on the first stream only, so a function that never streams holds no listener", async () => {
