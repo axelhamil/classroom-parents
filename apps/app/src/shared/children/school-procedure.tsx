@@ -5,6 +5,7 @@ import { TypographyP } from "@packages/ui/components/ui/typography";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { SchoolBlockKind } from "./school-error";
+import { SchoolGuideLink } from "./school-guide-link";
 
 export interface SchoolProcedureProps {
   kind: SchoolBlockKind;
@@ -22,6 +23,7 @@ export function SchoolProcedure({ kind }: SchoolProcedureProps) {
           {t("school.guide")}
         </Link>
       </Button>
+      <SchoolGuideLink />
     </Panel>
   );
 }

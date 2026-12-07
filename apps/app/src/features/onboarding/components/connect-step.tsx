@@ -6,6 +6,8 @@ import {
   UseAnotherAccountIcon,
 } from "@packages/ui/components/ui/icons";
 import { Spinner } from "@packages/ui/components/ui/spinner";
+import { TextLink } from "@packages/ui/components/ui/text-link";
+import { TypographyMuted } from "@packages/ui/components/ui/typography";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
@@ -14,6 +16,7 @@ import {
   type ChildLinkRoundTrip,
 } from "../../../shared/children/child-link.mutations";
 import { LinkRefusal, refusalIsSchoolBlock } from "../../../shared/children/link-refusal";
+import { SchoolGuideLink } from "../../../shared/children/school-guide-link";
 import { useStartChildLink } from "../../../shared/children/use-start-child-link";
 import { linkWasRefused, type OnboardingMode, type OnboardingSearch } from "../onboarding-steps";
 import { LinkedAccount } from "./linked-account";
@@ -88,6 +91,7 @@ export function ConnectStep({ mode, search, navigate }: ConnectStepProps) {
           {startLabel}
         </Button>
       }
+      footer={<SchoolBlockedHint />}
     >
       <StepList
         entries={[
@@ -96,5 +100,22 @@ export function ConnectStep({ mode, search, navigate }: ConnectStepProps) {
         ]}
       />
     </StepFrame>
+  );
+}
+
+function SchoolBlockedHint() {
+  const { t } = useTranslation("onboarding");
+  const { t: tChildren } = useTranslation("children");
+
+  return (
+    <div className="flex flex-col gap-2">
+      <TypographyMuted>{t("connect.blockedHint")}</TypographyMuted>
+      <div className="flex flex-wrap gap-x-4 gap-y-2">
+        <TextLink asChild>
+          <Link to="/aide/ecole">{tChildren("school.guide")}</Link>
+        </TextLink>
+        <SchoolGuideLink />
+      </div>
+    </div>
   );
 }

@@ -9,10 +9,10 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { linkConfigQueryOptions } from "../../shared/children/child-link.queries";
-import { env } from "../../shared/env";
+import { schoolAdminGuideUrl } from "../../shared/children/school-guide-link";
 import { Screen } from "../../shared/layout/screen";
 import { SchoolRequestMessage } from "./components/school-request-message";
-import { SCHOOL_ADMIN_GUIDE_PATH, schoolRequestBody } from "./school-request";
+import { schoolRequestBody } from "./school-request";
 
 export const Route = createFileRoute("/_protected/_shell/aide/ecole")({
   component: SchoolHelpPage,
@@ -90,7 +90,7 @@ function RequestMessage() {
     brand,
     clientId: config.data.clientId,
     scopes: config.data.scopes,
-    guideUrl: new URL(SCHOOL_ADMIN_GUIDE_PATH, env.VITE_SITE_URL).href,
+    guideUrl: schoolAdminGuideUrl(),
     privacyUrl: appUrl("/legal/privacy-policy"),
     subProcessorsUrl: appUrl("/legal/sub-processors"),
   });
