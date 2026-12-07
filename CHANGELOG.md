@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/axelhamil/classroom-parents/compare/v0.3.0...v0.3.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **onboarding:** show how to unblock a school account on the link step ([#82](https://github.com/axelhamil/classroom-parents/issues/82)) ([4b757c4](https://github.com/axelhamil/classroom-parents/commit/4b757c46ffe45b30ab838e3abeff187f64e905e7))
+
 ## [0.3.0](https://github.com/axelhamil/classroom-parents/compare/v0.2.3...v0.3.0) (2026-12-07)
 
 
