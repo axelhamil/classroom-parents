@@ -3,6 +3,7 @@ import {
   CookiesIcon,
   DocumentIcon,
   type Icon,
+  LegalNoticeIcon,
   PrivacyIcon,
   SubProcessorsIcon,
   TermsIcon,
@@ -11,6 +12,7 @@ import {
 export interface LegalRoute {
   to: string;
   labelKey:
+    | "legal.routes.notice"
     | "legal.routes.dataRights"
     | "legal.routes.privacyPolicy"
     | "legal.routes.terms"
@@ -21,6 +23,7 @@ export interface LegalRoute {
 }
 
 export const LEGAL_ROUTES: readonly LegalRoute[] = [
+  { to: "/legal/notice", labelKey: "legal.routes.notice", icon: LegalNoticeIcon },
   { to: "/legal/data-rights", labelKey: "legal.routes.dataRights", icon: PrivacyIcon },
   { to: "/legal/privacy-policy", labelKey: "legal.routes.privacyPolicy", icon: DocumentIcon },
   { to: "/legal/terms", labelKey: "legal.routes.terms", icon: TermsIcon },

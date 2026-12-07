@@ -1,4 +1,4 @@
-export type SubProcessorId = "google" | "anthropic" | "resend" | "vercel" | "neon";
+export type SubProcessorId = "google" | "anthropic" | "resend" | "vercel" | "neon" | "cloudflare";
 
 export interface SubProcessor {
   /**
@@ -30,7 +30,7 @@ export const SUB_PROCESSORS: readonly SubProcessor[] = [
     id: "anthropic",
     name: "Anthropic",
     purpose:
-      "Claude API: reads announcement text (first names, emails, phone numbers and links removed), the documents a parent shares (photo, PDF, text), deadlines typed in plain language, and translations asked by the parent; zero data retention requested, no Batch nor Files API, no training on inputs",
+      "Claude API: reads announcement text (first names, emails, phone numbers and links removed), the documents a parent shares (photo, PDF, text), deadlines typed in plain language, and translations asked by the parent; no training on inputs (Commercial Terms), inputs and outputs deleted within 30 days (up to 2 years if flagged for a Usage Policy violation), no Batch nor Files API",
     region: "US (standard contractual clauses)",
     category: "ai",
     url: "https://www.anthropic.com/legal/privacy",
@@ -62,5 +62,15 @@ export const SUB_PROCESSORS: readonly SubProcessor[] = [
     category: "infra",
     url: "https://neon.com/privacy-policy",
     dpaUrl: "https://neon.com/dpa",
+  },
+  {
+    id: "cloudflare",
+    name: "Cloudflare",
+    purpose:
+      "DNS of the domain and forwarding of the messages sent to the contact address; the scheduler Worker carries no personal data",
+    region: "Global network; Cloudflare, Inc. (US), EU DPF-certified",
+    category: "infra",
+    url: "https://www.cloudflare.com/privacypolicy/",
+    dpaUrl: "https://www.cloudflare.com/cloudflare-customer-dpa/",
   },
 ];

@@ -6,7 +6,7 @@ Trame sur la grille de la fiche pratique CNIL n° 5 sur l'IA (« Réaliser une a
 
 | Champ | Valeur |
 |---|---|
-| Responsable du traitement | l'éditeur de KeepUpKids |
+| Responsable du traitement | HAMILCARO AXEL, entrepreneur individuel (micro-entreprise), SIREN 939 291 415, 60 rue François Ier, 75008 Paris |
 | DPO ou référent | `[à compléter]` |
 | Avis du DPO | `[à compléter]` |
 | Avis des personnes concernées ou de leurs représentants | `[à compléter]` (panel de parents du pilote) |
@@ -70,11 +70,11 @@ Jamais envoyés : nom de famille, identifiant Google, notes, jetons d'accès.
 | Journal `ai_call` (fonction, modèle, coût, issue, empreinte de l'entrée) | 90 jours | oui | oui : date, fonction, modèle, tokens, coût, issue (ni empreinte ni version du prompt) |
 | Compteurs `ai_usage` (mois, fonction, appels, escalades, coût) | 13 mois | oui | oui |
 | Préférences | durée du compte | oui | oui |
-| Chez Anthropic | rétention zéro (ZDR) demandée, ni Batch ni Files API | sans objet | sans objet |
+| Chez Anthropic | 30 jours (jusqu'à 2 ans si signalé contraire à sa politique d'usage), ZDR non encore demandée, ni Batch ni Files API | sans objet | sans objet |
 
 ## 7. Sous-traitants et transferts hors UE
 
-- Anthropic, PBC (États-Unis) : clauses contractuelles types, aucun entraînement sur les entrées, ZDR confirmée par écrit (`docs/DEPLOY.md`, étape 8). Statut ZDR : `[à compléter]` (date de la confirmation).
+- Anthropic, PBC (États-Unis) : clauses contractuelles types, aucun entraînement sur les entrées, ZDR à obtenir par écrit (`docs/DEPLOY.md`, étape 8). Statut ZDR : non demandée au 7 décembre 2026.
 - Registre : `apps/app/src/shared/sub-processors.config.ts`, page publique `/legal/sub-processors`.
 - Analyse du transfert (accès des autorités américaines) : `[à compléter]`.
 
@@ -92,7 +92,7 @@ Jamais envoyés : nom de famille, identifiant Google, notes, jetons d'accès.
 
 | Risque pour les personnes | Vraisemblance | Gravité | Mesures |
 |---|---|---|---|
-| Fuite de données d'un mineur chez le fournisseur | limitée | importante | minimisation avant envoi, ZDR, fichiers jamais stockés, journal sans contenu |
+| Fuite de données d'un mineur chez le fournisseur | limitée | importante | minimisation avant envoi, effacement sous 30 jours chez Anthropic (ZDR à obtenir), fichiers jamais stockés chez nous, journal sans contenu |
 | Une famille voit les données d'une autre | négligeable | importante | cache partagé sans donnée de famille, lu seulement avec l'empreinte d'un texte que cette famille vient de lire ; ownership dans le `WHERE` ; aucun contexte de famille dans le prompt |
 | Injection dans une annonce ou un document qui fausse une échéance ou déclenche une action | limitée | limitée | normalisation Unicode (tags, bidi, largeur nulle), données entre balises à nonce, instructions seulement en `system`, aucun outil, sorties en schéma strict, citations vérifiées, `injectionSuspected` → à vérifier, validation du parent, red team ≥ 60 cas bloquant en CI |
 | Contenu malveillant affiché au parent (lien, HTML) | limitée | limitée | rendu texte seul, aucun champ URL ni HTML dans les schémas, règle lint contre `dangerouslySetInnerHTML` |

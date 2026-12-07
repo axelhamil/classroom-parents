@@ -27,4 +27,8 @@ export const SUB_PROCESSOR_KEYS = {
     purpose: "legal.subProcessors.neon.purpose",
     region: "legal.subProcessors.neon.region",
   },
+  cloudflare: {
+    purpose: "legal.subProcessors.cloudflare.purpose",
+    region: "legal.subProcessors.cloudflare.region",
+  },
 } as const satisfies Record<SubProcessorId, { purpose: string; region: string }>;
