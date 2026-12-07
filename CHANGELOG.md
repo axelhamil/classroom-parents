@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/axelhamil/classroom-parents/compare/v0.2.3...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* **site:** redesign the footer and complete the base seo ([#81](https://github.com/axelhamil/classroom-parents/issues/81)) ([3ca788d](https://github.com/axelhamil/classroom-parents/commit/3ca788d848dda8f791fa2d756319ffcee3f528df))
+
 ## [0.2.3](https://github.com/axelhamil/classroom-parents/compare/v0.2.2...v0.2.3) (2026-12-07)
 
 
