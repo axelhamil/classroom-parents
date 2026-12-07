@@ -213,10 +213,14 @@ export function PrivacyPolicyBody({ contactEmail, PageLink }: LegalProseProps) {
         <TypographyP>
           Google, Anthropic, Resend, Vercel, Neon et Cloudflare traitent des données pour notre
           compte ; Cloudflare gère le nom de domaine et transfère les messages écrits à l'adresse de
-          contact, sans recevoir les données de l'application. Les fonctions de l'API et la base de
-          données sont hébergées dans l'Union européenne, à Francfort. Les fichiers de l'application
-          et du site sont servis par le réseau mondial de Vercel, depuis son point le plus proche de
-          vous, et chaque requête vers l'API entre par ce réseau avant d'atteindre Francfort. Ces
+          contact, sans recevoir les données de l'application. Nous choisissons la région européenne
+          de chaque prestataire qui en propose une : les fonctions de l'API et la base de données
+          sont hébergées dans l'Union européenne, à Francfort, et les e-mails partent d'Irlande,
+          même si Resend conserve ses journaux d'envoi aux États-Unis. Google, Anthropic et
+          Cloudflare ne proposent pas de région européenne pour les services utilisés : ils traitent
+          ces données aux États-Unis ou sur leur réseau mondial. Les fichiers de l'application et du
+          site sont servis par le réseau mondial de Vercel, depuis son point le plus proche de vous,
+          et chaque requête vers l'API entre par ce réseau avant d'atteindre Francfort. Ces
           prestataires sont établis aux États-Unis, Neon par sa société mère Databricks : les
           transferts reposent sur le cadre EU-US Data Privacy Framework ou sur les clauses
           contractuelles types de la Commission européenne. La liste à jour est dans le{" "}

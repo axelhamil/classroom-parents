@@ -23,7 +23,8 @@ export const SUB_PROCESSORS: readonly SubProcessor[] = [
     name: "Google",
     purpose:
       "Sign-in with Google and read-only Google Classroom API (courses, announcements, coursework)",
-    region: "US (EU DPF-certified)",
+    region:
+      "US (EU DPF-certified); no EU region offered for Sign-in with Google nor the Classroom API",
     category: "auth",
     url: "https://policies.google.com/privacy",
   },
@@ -32,7 +33,8 @@ export const SUB_PROCESSORS: readonly SubProcessor[] = [
     name: "Anthropic",
     purpose:
       "Claude API: reads announcement text (first names, emails, phone numbers and links removed), the documents a parent shares (photo, PDF, text), deadlines typed in plain language, and translations asked by the parent; no training on inputs (Commercial Terms), inputs and outputs deleted within 30 days (up to 2 years if flagged for a Usage Policy violation), no Batch nor Files API",
-    region: "US (standard contractual clauses)",
+    region:
+      "US (standard contractual clauses); the API offers no EU processing (inference_geo is global or us only)",
     category: "ai",
     url: "https://www.anthropic.com/legal/privacy",
   },
@@ -40,7 +42,8 @@ export const SUB_PROCESSORS: readonly SubProcessor[] = [
     id: "resend",
     name: "Resend",
     purpose: "Transactional email delivery (alerts when no device receives push)",
-    region: "US (EU DPF-certified)",
+    region:
+      "Sending region EU (Ireland, eu-west-1); account data, email metadata and logs stored in the US by Resend, EU DPF-certified",
     category: "email",
     url: "https://resend.com",
     dpaUrl: "https://resend.com/legal/dpa",
@@ -69,7 +72,8 @@ export const SUB_PROCESSORS: readonly SubProcessor[] = [
     name: "Cloudflare",
     purpose:
       "DNS of the domain and forwarding of the messages sent to the contact address; the scheduler Worker carries no personal data",
-    region: "Global network; Cloudflare, Inc. (US), EU DPF-certified",
+    region:
+      "Global network, no EU region for DNS nor Email Routing on the plan used; Cloudflare, Inc. (US), EU DPF-certified",
     category: "infra",
     url: "https://www.cloudflare.com/privacypolicy/",
     dpaUrl: "https://www.cloudflare.com/cloudflare-customer-dpa/",

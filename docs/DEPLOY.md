@@ -6,6 +6,8 @@ Hand-over checklist for the owner of the hosting accounts. Everything else (inst
 
 Vercel (Hobby), Neon (Free), Cloudflare (Free: DNS of `<domain>`, Email Routing of the contact address, the clock Worker), Google Cloud, Resend, Anthropic, a domain you control (`<domain>` below), and a GitHub account.
 
+**Pick the EU region whenever the provider offers one** (Neon Frankfurt, Vercel functions `fra1`, Resend Ireland, and any provider added later); where none exists (Google, Anthropic, Cloudflare DNS and Email Routing), the register `packages/legal/src/sub-processors.ts` and the privacy policy say so. A region changed here is changed there in the same commit.
+
 Vercel creates a project only from a repository its owner owns: a collaborator on someone else's personal repository cannot import it. Before step 3, the repository must live on your GitHub account:
 
 - **Transfer** (GitHub, Settings, Transfer ownership): one repository, the author keeps contributing as a collaborator. Preferred.
@@ -97,7 +99,7 @@ Set by the function itself, leave unset: `NODE_ENV` (production on a production 
 
 ## 7. Resend
 
-Verified sending domain (SPF, DKIM, DMARC), EU region, live key in `RESEND_API_KEY`, `RESEND_FROM` on that domain.
+Verified sending domain (SPF, DKIM, DMARC) in region **Ireland (`eu-west-1`)**, chosen when the domain is added (changing it means deleting and adding the domain again; Resend keeps account data and logs in the US whatever the region), live key in `RESEND_API_KEY`, `RESEND_FROM` on that domain.
 
 ## 8. Anthropic
 
