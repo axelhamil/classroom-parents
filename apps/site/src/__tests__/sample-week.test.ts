@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { relativeDayLabel, sampleDay, schoolToday } from "../components/sample-week";
 
-const COPY = { tomorrow: "Demain", dateWithTime: "{{date}}, {{time}}" };
+const COPY = { locale: "fr-FR", tomorrow: "Demain", dateWithTime: "{{date}}, {{time}}" };
 
 describe("the sample week", () => {
   it("dates the sample from the Paris school day, not the server clock", () => {

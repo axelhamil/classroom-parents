@@ -38,7 +38,7 @@ Sous-traitant : Anthropic, PBC (API Claude, modèles Haiku et Sonnet), sans outi
 
 | Personnes | Données | Source |
 |---|---|---|
-| Élève mineur | prénom (remplacé par `[ENFANT_N]` avant envoi), contenu des annonces de sa classe, documents scolaires, écriture manuscrite sur photo | Classroom (lecture seule), parent |
+| Élève mineur | prénom (remplacé par `[ENFANT]` avant envoi), contenu des annonces de sa classe, documents scolaires, écriture manuscrite sur photo | Classroom (lecture seule), parent |
 | Parent | préférences (langue, fuseau, pays, lecture IA des annonces), compteurs d'usage, journal technique | application |
 | Tiers (enseignant, autres élèves) | noms, e-mails, téléphones, liens présents dans une annonce ou un document | Classroom, parent |
 
@@ -48,7 +48,7 @@ Jamais envoyés : nom de famille, identifiant Google, notes, jetons d'accès.
 
 - **Déterministe d'abord** : tout ce qu'un calcul ou un modèle de phrase fait ne passe pas par l'IA ; un préfiltre écarte les annonces sans date possible.
 - **Un appel par contenu** : une annonce lue une fois, résultat partagé par les familles qui la lisent déjà.
-- **Minimisation** : prénoms en `[ENFANT_N]`, e-mails, téléphones, liens et numéros longs retirés avant envoi.
+- **Minimisation** : prénoms en `[ENFANT]`, e-mails, téléphones, liens et numéros longs retirés avant envoi.
 - **Aucune conservation des fichiers** ; texte complet des annonces jamais stocké.
 - **Aucune inférence sur l'enfant** (note, difficulté, profil) ; le plan de révision espace des rappels sans évaluer l'apprentissage (hors annexe III point 3 de l'AI Act).
 

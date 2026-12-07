@@ -1303,6 +1303,9 @@ importers:
 
   packages/legal:
     dependencies:
+      '@packages/classroom-scopes':
+        specifier: workspace:*
+        version: link:../classroom-scopes
       '@packages/i18n':
         specifier: workspace:*
         version: link:../i18n

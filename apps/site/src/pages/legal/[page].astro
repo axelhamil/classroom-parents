@@ -1,34 +1,13 @@
 ---
-import { frCatalog } from "@packages/i18n";
-import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
-import { cn } from "@packages/ui/libs/utils.js";
 import type { GetStaticPaths } from "astro";
-import { LegalArticle } from "../../components/legal-article";
-import { LEGAL_PAGES, type LegalPage } from "../../components/legal-pages";
-import { env } from "../../env";
-import SiteLayout from "../../layouts/site-layout.astro";
+import LegalPageView from "../../components/legal-page.astro";
+import { LEGAL_PAGES } from "../../components/legal-pages";
 
 export const getStaticPaths = (() =>
   LEGAL_PAGES.map((page) => ({
     params: { page: page.slug },
     props: { page },
   }))) satisfies GetStaticPaths;
-
-interface Props {
-  page: LegalPage;
-}
-
-const { page } = Astro.props;
-const title = `${page.title} | ${frCatalog.common.brand}`;
 ---
 
-<SiteLayout title={title} description={page.description} ogTitle={title} ogDescription={page.description} indexed>
-  <main class={cn(pageContainerVariants({ width: "landing" }), "@container flex flex-col gap-6 pt-4 pb-12 md:gap-8")}>
-    <LegalArticle
-      title={page.title}
-      subtitle={page.subtitle}
-      contactEmail={env.PUBLIC_CONTACT_EMAIL}
-      Body={page.Body}
-    />
-  </main>
-</SiteLayout>
+<LegalPageView locale="fr" page={Astro.props.page} />

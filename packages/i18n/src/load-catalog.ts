@@ -2,7 +2,8 @@ import frCatalog from "./catalogs/fr";
 import frAppCatalog from "./catalogs/fr/app";
 import type { Locale } from "./locales";
 
-type WidenStrings<T> = T extends string ? string : { [K in keyof T]: WidenStrings<T[K]> };
+/** A catalog shape with every string literal widened, so another language can fill it. */
+export type WidenStrings<T> = T extends string ? string : { [K in keyof T]: WidenStrings<T[K]> };
 
 export type Resources = WidenStrings<typeof frCatalog>;
 
