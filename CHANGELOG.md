@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.1](https://github.com/axelhamil/classroom-parents/compare/v0.2.0...v0.2.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **alerts:** send each reminder and sunday digest once under racing writers ([#70](https://github.com/axelhamil/classroom-parents/issues/70)) ([997aa23](https://github.com/axelhamil/classroom-parents/commit/997aa23b8ba1300ccb9dfbfe765b5650838677e0))
+* **app:** measure page width once the page has settled ([#73](https://github.com/axelhamil/classroom-parents/issues/73)) ([bdf3ce0](https://github.com/axelhamil/classroom-parents/commit/bdf3ce0f1c2a4c9da292925823022b12580500b6))
+* **legal:** name the publisher and keep the legal pages true for production ([#68](https://github.com/axelhamil/classroom-parents/issues/68)) ([fddb859](https://github.com/axelhamil/classroom-parents/commit/fddb859d1f51ee1343b3dd6328c4735ff7454895))
+* **onboarding:** show each step as one centered card ([#69](https://github.com/axelhamil/classroom-parents/issues/69)) ([7be947c](https://github.com/axelhamil/classroom-parents/commit/7be947c7387c0f0af7e37ae7d977c00e4a8df01c))
+* **ops:** evict stale streams, watch the clock, back up the database ([#71](https://github.com/axelhamil/classroom-parents/issues/71)) ([539f752](https://github.com/axelhamil/classroom-parents/commit/539f7529a9adc7e30716c3bffb1368f03fce73d1))
+* **site:** serve the legal pages and google data use on the public site ([#72](https://github.com/axelhamil/classroom-parents/issues/72)) ([859c9a7](https://github.com/axelhamil/classroom-parents/commit/859c9a704a7f69198e6421c40193e0ddec0b804c))
+
 ## [0.2.0](https://github.com/axelhamil/classroom-parents/compare/v0.1.0...v0.2.0) (2026-11-22)
 
 
