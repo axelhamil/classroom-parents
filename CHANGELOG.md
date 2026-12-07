@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/axelhamil/classroom-parents/compare/v0.2.2...v0.2.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* **site:** link the english privacy policy from the french pages ([#79](https://github.com/axelhamil/classroom-parents/issues/79)) ([aa7cb50](https://github.com/axelhamil/classroom-parents/commit/aa7cb501b54a7f9e082f56322e23554de3f729bd))
+
 ## [0.2.2](https://github.com/axelhamil/classroom-parents/compare/v0.2.1...v0.2.2) (2026-12-07)
 
 
