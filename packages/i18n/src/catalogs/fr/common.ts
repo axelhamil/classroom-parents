@@ -139,7 +139,7 @@ export default {
       privacyTitle: "Politique de confidentialité",
       termsTitle: "Conditions d'utilisation",
       versionLine: "Version {{version}} (en vigueur le {{date}})",
-      updated: "Dernière mise à jour : 19 novembre 2026",
+      updated: "Dernière mise à jour : 7 décembre 2026",
     },
     accessibility: {
       title: "Déclaration d'accessibilité",
@@ -156,13 +156,17 @@ export default {
         retention: "Conservation",
       },
     },
+    notice: {
+      title: "Mentions légales",
+      subtitle: "LCEN article 6-III · Dernière mise à jour : 7 décembre 2026",
+    },
     dataRights: {
       title: "Vos droits sur vos données",
       subtitle: "RGPD articles 13 à 21 · Dernière mise à jour : 10 novembre 2026",
     },
     subProcessors: {
       title: "Registre des sous-traitants",
-      subtitle: "RGPD article 28 · Dernière mise à jour : 19 novembre 2026",
+      subtitle: "RGPD article 28 · Dernière mise à jour : 7 décembre 2026",
       tableCaption: "Prestataires qui traitent des données pour faire fonctionner le service",
       table: {
         name: "Nom",
@@ -179,7 +183,7 @@ export default {
       },
       anthropic: {
         purpose:
-          "Lecture des annonces (prénoms, e-mails, téléphones et liens retirés), des documents que vous partagez (photo, PDF, texte), des échéances écrites en langage courant et traductions à votre demande ; rétention zéro demandée, sans entraînement des modèles",
+          "Lecture des annonces (prénoms, e-mails, téléphones et liens retirés), des documents que vous partagez (photo, PDF, texte), des échéances écrites en langage courant et traductions à votre demande ; sans entraînement des modèles, effacé sous 30 jours (jusqu'à 2 ans si signalé comme contraire à sa politique d'usage)",
         region: "États-Unis (clauses contractuelles types)",
       },
       resend: {
@@ -199,6 +203,11 @@ export default {
         region:
           "Union européenne (Francfort) ; accord signé par Databricks, Inc. (États-Unis), société mère de Neon",
       },
+      cloudflare: {
+        purpose:
+          "Gestion du nom de domaine et transfert des messages écrits à l'adresse de contact ; aucune donnée de l'application",
+        region: "Réseau mondial ; Cloudflare, Inc. (États-Unis), certifié EU DPF",
+      },
     },
     accept: {
       title: "Avant de commencer",
@@ -216,6 +225,7 @@ export default {
         "Les politiques à accepter n'ont pas pu être chargées. Réessayez, ou déconnectez-vous et revenez plus tard.",
     },
     routes: {
+      notice: "Mentions légales",
       dataRights: "Droits sur les données (RGPD)",
       privacyPolicy: "Politique de confidentialité",
       terms: "Conditions d'utilisation",

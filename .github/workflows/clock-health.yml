@@ -1,0 +1,39 @@
+name: Clock health
+
+# A stopped clock (Worker down, secret rotated on one side, every tick failing) stops every
+# sync, reminder and digest without an error anywhere: this run fails when the last
+# successful tick is older than the api's threshold, and GitHub emails the owner of the
+# schedule on a failed run. Scheduled runs only exist on the default branch.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: clock-health
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Last successful tick is recent
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Ask the api for the clock heartbeat
+        env:
+          API_URL: ${{ vars.API_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        # Retries cover a database cold start, not a stale clock: a stale heartbeat answers
+        # 503 on every attempt and the run fails.
+        run: |
+          if [ -z "$API_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::error::Set the variable API_URL and the secret CRON_SECRET (docs/DEPLOY.md, step 14)."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            --retry 2 --retry-delay 20 --retry-all-errors \
+            --header "Authorization: Bearer $CRON_SECRET" \
+            "$API_URL/internal/health"

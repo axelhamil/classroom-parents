@@ -78,6 +78,7 @@ export {
   House as HomeIcon,
   Info as InfoIcon,
   KeyRound as CredentialsIcon,
+  Landmark as LegalNoticeIcon,
   Laptop as ComputerIcon,
   LayoutGrid as ArrangeIcon,
   LifeBuoy as HelpIcon,

@@ -49,6 +49,10 @@ jobs:
       - name: Unused code
         run: pnpm check:unused
 
+      - name: Known vulnerabilities in production dependencies
+        # High and critical only: a moderate advisory alone does not block a release.
+        run: pnpm check:audit
+
   a11y:
     name: Accessibility gate
     runs-on: ubuntu-latest

@@ -30,6 +30,7 @@ const canonical = new URL(cleanPath, env.PUBLIC_SITE_URL).href;
 const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
 const legal = common.legal.routes;
 const legalLinks = [
+  { path: "/legal/notice", label: legal.notice },
   { path: "/legal/data-rights", label: legal.dataRights },
   { path: "/legal/privacy-policy", label: legal.privacyPolicy },
   { path: "/legal/terms", label: legal.terms },

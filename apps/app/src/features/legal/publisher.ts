@@ -1,0 +1,16 @@
+export const PUBLISHER = {
+  legalName: "HAMILCARO AXEL",
+  status: "Entrepreneur individuel (EI), micro-entreprise",
+  siren: "939 291 415",
+  siret: "939 291 415 00015",
+  rcs: "939 291 415 R.C.S. Paris (immatriculé le 20/01/2025)",
+  address: "60 rue François Ier, 75008 Paris, France",
+  publicationDirector: "Axel Hamilcaro",
+} as const;
+
+export const HOST = {
+  name: "Vercel Inc.",
+  address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
+  phone: "+1 559 288 7060",
+  url: "https://vercel.com",
+} as const;

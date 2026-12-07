@@ -3,6 +3,7 @@ import { TypographyH2, TypographyList, TypographyP } from "@packages/ui/componen
 import { Link } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 import { ContactLink } from "../components/contact-link";
+import { PUBLISHER } from "../publisher";
 
 const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
 
@@ -12,8 +13,13 @@ export function PrivacyPolicyBody(): ReactElement {
       <section className="flex flex-col gap-3">
         <TypographyH2>Qui traite vos données</TypographyH2>
         <TypographyP>
-          L'éditeur de l'application est responsable du traitement. Pour toute question sur vos
-          données ou pour exercer vos droits, écrivez à <ContactLink />.
+          Le responsable du traitement est {PUBLISHER.legalName}, {PUBLISHER.status}, SIREN{" "}
+          {PUBLISHER.siren}, {PUBLISHER.address}. Pour toute question sur vos données ou pour
+          exercer vos droits, écrivez à <ContactLink />. Ses coordonnées complètes sont dans les{" "}
+          <TextLink asChild>
+            <Link to="/legal/notice">mentions légales</Link>
+          </TextLink>
+          .
         </TypographyP>
       </section>
 
@@ -165,11 +171,15 @@ export function PrivacyPolicyBody(): ReactElement {
           <li>
             Documents, échéances écrites en langage courant, traductions : envoyés seulement quand
             vous le demandez, et l'écran vous le dit au moment de l'envoi. Une photo, un PDF ou un
-            texte que vous partagez n'est jamais stocké, ni chez nous ni chez Anthropic.
+            texte que vous partagez n'est jamais stocké chez nous ; chez Anthropic, il suit la règle
+            ci-dessous.
           </li>
           <li>
-            Chez Anthropic : rétention zéro demandée, donc rien n'est gardé après la réponse, et
-            aucun entraînement de ses modèles sur ces données.
+            Chez Anthropic : ses conditions commerciales lui interdisent d'entraîner ses modèles sur
+            ces données. Il efface ce que nous lui envoyons et ses réponses sous 30 jours, sauf si
+            ses contrôles automatiques les signalent comme contraires à sa politique d'usage : il
+            peut alors les garder jusqu'à 2 ans. Nous n'utilisons ni son traitement par lots ni son
+            stockage de fichiers.
           </li>
           <li>
             Ce que nous gardons : la phrase de l'annonce d'où vient une date (jamais plus de 300
@@ -205,14 +215,15 @@ export function PrivacyPolicyBody(): ReactElement {
       <section className="flex flex-col gap-3">
         <TypographyH2>Sous-traitants et transferts</TypographyH2>
         <TypographyP>
-          Google, Anthropic, Resend, Vercel et Neon traitent des données pour notre compte. Les
-          fonctions de l'API et la base de données sont hébergées dans l'Union européenne, à
-          Francfort. Les fichiers de l'application et du site sont servis par le réseau mondial de
-          Vercel, depuis son point le plus proche de vous, et chaque requête vers l'API entre par ce
-          réseau avant d'atteindre Francfort. Ces prestataires sont établis aux États-Unis, Neon par
-          sa société mère Databricks : les transferts reposent sur le cadre EU-US Data Privacy
-          Framework ou sur les clauses contractuelles types de la Commission européenne. La liste à
-          jour est dans le{" "}
+          Google, Anthropic, Resend, Vercel, Neon et Cloudflare traitent des données pour notre
+          compte ; Cloudflare gère le nom de domaine et transfère les messages écrits à l'adresse de
+          contact, sans recevoir les données de l'application. Les fonctions de l'API et la base de
+          données sont hébergées dans l'Union européenne, à Francfort. Les fichiers de l'application
+          et du site sont servis par le réseau mondial de Vercel, depuis son point le plus proche de
+          vous, et chaque requête vers l'API entre par ce réseau avant d'atteindre Francfort. Ces
+          prestataires sont établis aux États-Unis, Neon par sa société mère Databricks : les
+          transferts reposent sur le cadre EU-US Data Privacy Framework ou sur les clauses
+          contractuelles types de la Commission européenne. La liste à jour est dans le{" "}
           <TextLink asChild>
             <Link to="/legal/sub-processors">registre des sous-traitants</Link>
           </TextLink>
@@ -234,7 +245,10 @@ export function PrivacyPolicyBody(): ReactElement {
             ; effacée 60 jours après sa dernière lecture, elle ne contient rien qui vous concerne et
             reste donc après la suppression de votre compte.
           </li>
-          <li>Photos, PDF et textes que vous partagez : jamais conservés.</li>
+          <li>
+            Photos, PDF et textes que vous partagez : jamais conservés chez nous ; effacés par
+            Anthropic sous 30 jours.
+          </li>
           <li>
             Journal technique des appels au modèle : 90 jours, effacé avec votre compte et compris
             dans la copie de vos données que vous pouvez obtenir.

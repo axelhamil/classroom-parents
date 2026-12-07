@@ -29,6 +29,7 @@ export const routes = rootRoute("router/__root.tsx", [
     ]),
   ]),
 
+  route("/legal/notice", "features/legal/notice.route.tsx"),
   route("/legal/data-rights", "features/legal/data-rights.route.tsx"),
   route("/legal/privacy-policy", "features/legal/privacy-policy.route.tsx"),
   route("/legal/terms", "features/legal/terms.route.tsx"),

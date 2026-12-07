@@ -6,6 +6,7 @@ describe("LEGAL_ROUTES", () => {
   // type-checks and renders, only naming each pair catches it.
   it("points each route at its own label key", () => {
     expect(LEGAL_ROUTES.map((r) => ({ to: r.to, labelKey: r.labelKey }))).toStrictEqual([
+      { to: "/legal/notice", labelKey: "legal.routes.notice" },
       { to: "/legal/data-rights", labelKey: "legal.routes.dataRights" },
       { to: "/legal/privacy-policy", labelKey: "legal.routes.privacyPolicy" },
       { to: "/legal/terms", labelKey: "legal.routes.terms" },

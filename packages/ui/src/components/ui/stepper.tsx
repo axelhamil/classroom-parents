@@ -9,6 +9,10 @@ interface StepperProps extends React.ComponentProps<"div"> {
   asChild?: boolean;
 }
 
+/**
+ * The page of a guided flow: one column at the stepper's width (`pageContainerVariants({ width: "step" })`),
+ * holding the `StepperCard`.
+ */
 function Stepper({ className, asChild = false, ...props }: StepperProps) {
   const Comp = asChild ? Slot.Root : "div";
 
@@ -16,7 +20,25 @@ function Stepper({ className, asChild = false, ...props }: StepperProps) {
     <Comp
       data-slot="stepper"
       className={cn(
-        "@container flex flex-1 flex-col gap-6 overflow-x-clip pt-3 pb-[max(--spacing(6),env(safe-area-inset-bottom))] md:pt-8",
+        "flex flex-1 flex-col overflow-x-clip pt-3 pb-[max(--spacing(6),env(safe-area-inset-bottom))] sm:pt-8 md:pt-12",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * One card holding the whole step in one column: progress, media, title, description, body and
+ * actions. On a phone the card melts into the page, so the step keeps the page gutter alone instead
+ * of a card inside a margin, and its actions sit at the bottom of the screen within thumb reach.
+ */
+function StepperCard({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="stepper-card"
+      className={cn(
+        "flex flex-1 flex-col gap-6 sm:flex-none sm:rounded-surface sm:border sm:bg-card sm:p-surface sm:text-card-foreground sm:shadow-rest sm:[--focus-surface:var(--color-card)]",
         className,
       )}
       {...props}
@@ -44,22 +66,16 @@ function StepperPosition({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
-/**
- * One step. From a computer screen on, its intro and its body sit side by side, so a step uses
- * the width of the page instead of a narrow column in its middle; below, they stack.
- */
-const stepperPanelVariants = cva(
-  "flex flex-1 flex-col gap-6 @5xl:grid @5xl:grid-cols-2 @5xl:content-start",
-  {
-    variants: {
-      direction: {
-        forward: "animate-step-forward",
-        back: "animate-step-back",
-      },
+/** One step: its intro, then its body, in one column. */
+const stepperPanelVariants = cva("flex flex-1 flex-col gap-6", {
+  variants: {
+    direction: {
+      forward: "animate-step-forward",
+      back: "animate-step-back",
     },
-    defaultVariants: { direction: "forward" },
   },
-);
+  defaultVariants: { direction: "forward" },
+});
 
 interface StepperPanelProps
   extends React.ComponentProps<"section">,
@@ -85,7 +101,7 @@ function StepperIntro({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** What a step asks, under or beside its intro: its content, then its actions. */
+/** What a step asks, under its intro: its content, then its actions. */
 function StepperBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -151,6 +167,7 @@ export {
   Stepper,
   StepperActions,
   StepperBody,
+  StepperCard,
   StepperHeader,
   StepperIntro,
   StepperMedia,

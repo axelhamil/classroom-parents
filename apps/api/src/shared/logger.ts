@@ -1,4 +1,4 @@
-import { pino } from "pino";
+import { type LoggerOptions, pino } from "pino";
 import { env } from "./env";
 import { serializeError } from "./error-serializer";
 
@@ -12,9 +12,18 @@ const isTest = env.NODE_ENV === "test";
 // and silent: no test asserts on its output, it only receives it as a collaborator.
 const level = isProd ? "info" : isTest ? "silent" : "debug";
 
+// The environment is mixed into each line rather than bound at the root: the HTTP
+// logger copies the root bindings into every request child, so a root binding would
+// print twice on each request line. No pid or hostname: a function instance has none
+// worth reading.
+export const envBinding = {
+  base: null,
+  mixin: () => ({ env: env.NODE_ENV }),
+} satisfies Pick<LoggerOptions, "base" | "mixin">;
+
 export const logger = pino({
   level,
-  base: { env: env.NODE_ENV },
+  ...envBinding,
   serializers: { err: serializeError },
   ...(isProd || isTest
     ? {}

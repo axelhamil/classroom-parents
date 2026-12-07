@@ -6,6 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  * - `full`: the whole screen, the default of every page. Its sections reflow into columns
  *   (`SectionGrid`, `CardGrid`) and its running text keeps its measure (`ReadingText`).
  * - `form`: a lone form (sign-in) or a lone message (the error fallback).
+ * - `step`: a guided flow (onboarding), one step at a time in one card.
  * - `sheet`: the on-screen preview of the printed fridge planner.
  * - `landing`: the marketing site.
  */
@@ -14,6 +15,7 @@ const pageContainerVariants = cva("mx-auto w-full px-page-gutter", {
     width: {
       full: "",
       form: "max-w-form",
+      step: "max-w-step",
       sheet: "max-w-5xl",
       landing: "max-w-7xl",
     },
