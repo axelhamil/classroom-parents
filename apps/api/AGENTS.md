@@ -62,7 +62,8 @@ The contract of a business module (anatomy, prerequisites, routes as factories) 
 
 Cross-cutting infra, no business; the rule is where a new file goes.
 
-- `middleware/`: auth session, error handler, HTTP logger, rate-limit factory + policies + trusted-proxy IP, CSRF Origin allowlist.
+- `middleware/`: auth session, error handler, HTTP logger, rate-limit factory + policies + trusted-proxy IP, CSRF Origin allowlist, cache policy.
+- **Every response is `private`, `no-store` unless its route decides otherwise** (`privateCacheByDefault`, mounted right after the probes, which stay public). A route sets its own `Cache-Control` only with `private` or `no-store` (the calendar feed keeps `private, max-age=900`); a policy without either is made `private`. **Why**: the answers are a family's data, the host labels a header-less response `public`, and school networks run shared proxies.
 - `ports/` + `services/`: cross-context ports (captcha, health, rate limiter) and the impls no module owns, plus the instrumentation impls and `notification-stream-hub.ts` (per-user SSE fan-out over Postgres `LISTEN`).
 - `auth/unit-of-work-adapter.ts`: `asUnitOfWork`, which hands BetterAuth a `db` whose transactions are outermost units of work.
 - `surface/`: back↔front route parity: live route table from `app.ts`, front `api.*.$method` call-site scan, `route-map.ts` with the intent of every route; `surface-parity.test.ts` fails on drift.

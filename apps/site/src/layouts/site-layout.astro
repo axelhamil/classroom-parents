@@ -2,6 +2,7 @@
 import { enSiteCatalog, frCatalog } from "@packages/i18n";
 import "@packages/ui/globals.css";
 import { PUBLISHER } from "@packages/legal/publisher";
+import fontUrl from "@packages/ui/assets/public/fonts/google-sans-flex.woff2?url";
 import { BrandLink, BrandMark } from "@packages/ui/components/ui/brand-link";
 import { NavLink } from "@packages/ui/components/ui/nav-link";
 import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
@@ -102,7 +103,7 @@ const entities =
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link
       rel="preload"
-      href="/fonts/google-sans-flex.woff2"
+      href={fontUrl}
       as="font"
       type="font/woff2"
       crossorigin

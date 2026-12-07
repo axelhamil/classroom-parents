@@ -24,6 +24,7 @@ import { createRgpdRoutes } from "./modules/rgpd/routes";
 import { env, FRONT_ORIGINS } from "./shared/env";
 import { createInternalRoutes } from "./shared/internal-routes/internal.routes";
 import { type AuthVariables, sessionMiddleware } from "./shared/middleware/auth.middleware";
+import { privateCacheByDefault } from "./shared/middleware/cache-control.middleware";
 import { calendarFeedRateLimit, globalRateLimit } from "./shared/middleware/calendar-rate-limit";
 import { requireCsrf } from "./shared/middleware/csrf.middleware";
 import { createErrorHandler } from "./shared/middleware/error.middleware";
@@ -115,6 +116,7 @@ const AUTH_RATE_LIMITS: ReadonlyArray<readonly [path: string, policy: PolicyConf
 
 app.route("/", healthRoutes);
 
+app.use("*", privateCacheByDefault);
 app.use("*", requestId());
 app.use("*", (c, next) => {
   let clientIp: string | undefined;
