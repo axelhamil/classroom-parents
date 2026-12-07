@@ -1,18 +1,8 @@
 import { blockingViolations, COLOR_SCHEMES } from "@packages/test/a11y";
 import { showColorScheme } from "./color-scheme";
 import { expect, test } from "./csp";
-import { inDays, LEA, MAXIMILIEN, REVIEW_EVENT, serveFamily } from "./events-fixtures";
+import { LEA, MAXIMILIEN, PAST_EVENTS, REVIEW_EVENT, serveFamily } from "./events-fixtures";
 import { STORAGE_STATE } from "./playwright.config";
-
-const PAST_EVENTS = Array.from({ length: 100 }, (_, index) => ({
-  ...REVIEW_EVENT,
-  id: `9c8b7a6d-5e4f-4a3b-8c2d-${String(index).padStart(12, "0")}`,
-  childId: index % 2 === 0 ? LEA.id : MAXIMILIEN.id,
-  title: index === 0 ? REVIEW_EVENT.title : `Exercices ${index} page ${index + 100}`,
-  status: "confirmed",
-  deadlineDate: inDays(-1 - index),
-  deadlineAt: `${inDays(-1 - index)}T07:00:00.000Z`,
-}));
 
 test.describe("history on a phone", () => {
   test.use({ storageState: STORAGE_STATE, viewport: { width: 390, height: 844 } });
