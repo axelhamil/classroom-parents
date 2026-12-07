@@ -13,6 +13,7 @@ export interface StepFrameProps {
   title: string;
   description?: ReactNode;
   actions?: ReactNode;
+  footer?: ReactNode;
   children?: ReactNode;
 }
 
@@ -22,6 +23,7 @@ export function StepFrame({
   title,
   description,
   actions,
+  footer,
   children,
 }: StepFrameProps) {
   return (
@@ -33,10 +35,11 @@ export function StepFrame({
         </TypographyH1>
         {description && <TypographyLead>{description}</TypographyLead>}
       </StepperIntro>
-      {(children || actions) && (
+      {(children || actions || footer) && (
         <StepperBody>
           {children}
           {actions && <StepperActions>{actions}</StepperActions>}
+          {footer}
         </StepperBody>
       )}
     </ReadingText>

@@ -59,7 +59,8 @@ export async function audit(
 
   // A gate redirect (missing session, stale policies) renders a page that satisfies
   // every assertion below; without this the suite would audit it and report green.
-  await expect(page).toHaveURL(new RegExp(`${target.path}$`));
+  // A predicate, not a RegExp built from the path: a query string's `?` would be read as a quantifier.
+  await expect(page).toHaveURL((url) => url.href.endsWith(target.path));
   await expect(page.locator("main")).toHaveCount(1);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("[data-slot=skeleton]")).toHaveCount(0);

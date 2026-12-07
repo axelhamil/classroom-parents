@@ -55,6 +55,8 @@ export default {
     retry: "Recommencer avec un autre compte",
     discard: "Retirer ce lien et recommencer",
     blockedTitle: "L'école doit autoriser l'application",
+    blockedHint:
+      "Compte de l'école bloqué ? Si Google affiche «\u00a0Erreur 400\u00a0: access_not_configured\u00a0» ou un blocage de l'administrateur, seule l'école peut autoriser l'application.",
     refusedTitle: "Google n'a pas relié le compte",
     tryAgain: "Réessayer",
     later: "Finir plus tard",

@@ -1,7 +1,5 @@
 import type { TFunction } from "i18next";
 
-export const SCHOOL_ADMIN_GUIDE_PATH = "/ecoles";
-
 export interface SchoolRequestFacts {
   brand: string;
   clientId: string;

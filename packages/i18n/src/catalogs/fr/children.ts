@@ -109,5 +109,7 @@ export default {
         "Google n'a pas relié le compte. Réessayez ; si le blocage continue, demandez à l'école d'autoriser l'application.",
     },
     guide: "Préparer la demande à l'école",
+    adminGuide: "Voir comment l'autoriser",
+    adminGuideNewTab: "{{label}} (s'ouvre dans un nouvel onglet)",
   },
 } as const;

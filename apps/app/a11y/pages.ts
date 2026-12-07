@@ -34,6 +34,8 @@ export const AUTHENTICATED_PAGES: readonly AuditedPage[] = [
   { name: "school help", path: "/aide/ecole", prepare: stubChildrenApi },
   { name: "children, every state", path: "/children", prepare: stubChildrenApi },
   { name: "onboarding", path: "/onboarding" },
+  { name: "onboarding, link a child", path: "/onboarding?step=connect" },
+  { name: "onboarding, school blocks", path: "/onboarding?error=access_not_configured" },
   { name: "add a child", path: "/children/new" },
   { name: "add a deadline", path: "/events/new", prepare: stubChildrenApi },
   { name: "child link refused", path: "/children/link-error", prepare: stubChildrenApi },
@@ -48,6 +50,8 @@ export const AUTHENTICATED_PAGES: readonly AuditedPage[] = [
 export const WIDTH_GATE_EXEMPT: ReadonlyMap<string, string> = new Map([
   ["login", "a lone sign-in form: wider fields only stretch the eye's path"],
   ["onboarding", "one guided step at a time in a centered card, read top to bottom"],
+  ["onboarding, link a child", "the onboarding's steps, in the same centered card"],
+  ["onboarding, school blocks", "the onboarding's steps, in the same centered card"],
   ["add a child", "the onboarding's steps, in the same centered card"],
   ["fridge planner", "the preview of a printed sheet keeps the paper's proportions"],
   ["settings", "from a tablet up it only redirects to its first section, gated below"],

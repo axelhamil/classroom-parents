@@ -36,6 +36,16 @@ function heading(name: string) {
   return screen.findByRole("heading", { level: 1, name });
 }
 
+function expectSchoolGuideOpensInNewTab() {
+  const guide = screen.getByRole("link", {
+    name: new RegExp(`^${frCatalog.children.school.adminGuide}`),
+  });
+
+  expect(guide.getAttribute("href")).toMatch(/^https?:\/\/\S+\/ecoles$/);
+  expect(guide.getAttribute("target")).toBe("_blank");
+  expect(guide.getAttribute("rel")).toContain("noopener");
+}
+
 function posts(calls: ApiCall[], path: string) {
   return calls.filter((call) => call.method === "POST" && call.path === path);
 }
@@ -101,6 +111,32 @@ describe("guided first child onboarding", () => {
     ).toBe("/aide/ecole");
     expect(screen.getByRole("button", { name: copy.connect.tryAgain })).toBeTruthy();
     expect(screen.getByRole("link", { name: copy.connect.later })).toBeTruthy();
+  });
+
+  it("a parent stuck on Google's access_not_configured page finds the school procedure before linking", async () => {
+    fakeApi({ "GET /children": { body: [] } });
+
+    await renderApp("/onboarding?step=connect");
+
+    expect(await heading(copy.connect.title)).toBeTruthy();
+    expect(screen.getByText(copy.connect.blockedHint.replace(/\s+/g, " "))).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: frCatalog.children.school.guide }).getAttribute("href"),
+    ).toBe("/aide/ecole");
+    expectSchoolGuideOpensInNewTab();
+  });
+
+  it("a school that has not configured the app yet is named, with its procedure and its guide", async () => {
+    fakeApi({ "GET /children": { body: [] } });
+
+    await renderApp(
+      "/onboarding?error=access_denied&error_description=Error%20400%3A%20access_not_configured",
+    );
+
+    expect(await heading(copy.connect.blockedTitle)).toBeTruthy();
+    expect(screen.getByText(frCatalog.children.school.kinds.not_configured)).toBeTruthy();
+    expect(screen.getByRole("link", { name: frCatalog.children.school.guide })).toBeTruthy();
+    expectSchoolGuideOpensInNewTab();
   });
 
   it("notifications step can be skipped", async () => {
