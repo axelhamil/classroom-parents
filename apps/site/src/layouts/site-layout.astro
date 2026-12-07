@@ -1,16 +1,20 @@
 ---
-import { frCatalog } from "@packages/i18n";
+import { enSiteCatalog, frCatalog } from "@packages/i18n";
 import "@packages/ui/globals.css";
+import { PUBLISHER } from "@packages/legal/publisher";
 import { BrandLink, BrandMark } from "@packages/ui/components/ui/brand-link";
 import { NavLink } from "@packages/ui/components/ui/nav-link";
 import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
 import { cn } from "@packages/ui/libs/utils.js";
 import { THEME_COLORS } from "@packages/web-kit/theme/theme-colors";
 import { LEGAL_FOOTER_LINKS } from "../components/legal-pages";
+import { SCHOOL_GUIDE_PATH } from "../components/school-admin-guide";
 import { SITE_COPY, type SiteLocale } from "../components/site-copy";
 import { SiteFooter } from "../components/site-footer";
+import { jsonLdScript, siteEntities } from "../components/structured-data";
 import { ThemeToggle } from "../components/theme-toggle";
 import { env } from "../env";
+import { OG_IMAGE } from "../seo";
 
 interface Props {
   locale?: SiteLocale;
@@ -39,7 +43,12 @@ const cleanPath = Astro.url.pathname.replace(/(\/?index)?\.html$/, "") || "/";
 const canonical = new URL(cleanPath, env.PUBLIC_SITE_URL).href;
 const alternateUrl = alternate && new URL(alternate, env.PUBLIC_SITE_URL).href;
 const frenchUrl = locale === "fr" ? canonical : alternateUrl;
-const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
+const ogImage = new URL(OG_IMAGE.path(locale), env.PUBLIC_SITE_URL).href;
+const otherCopy = SITE_COPY[otherLocale];
+const { footer } = chrome;
+const frenchOnly = locale === "en" ? "fr" : undefined;
+const entities =
+  indexed && jsonLdScript(siteEntities(env.PUBLIC_SITE_URL, env.PUBLIC_CONTACT_EMAIL));
 ---
 
 <!doctype html>
@@ -52,7 +61,16 @@ const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
     <script is:inline src="/theme-init.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {
+      indexed ? (
+        <>
+          <link rel="canonical" href={canonical} />
+          <meta name="robots" content="max-snippet:-1, max-image-preview:large" />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
     <meta property="og:type" content="website" />
     {
       alternateUrl && (
@@ -64,16 +82,23 @@ const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
       )
     }
     <meta property="og:locale" content={copy.ogLocale} />
+    {alternateUrl && <meta property="og:locale:alternate" content={otherCopy.ogLocale} />}
     <meta property="og:site_name" content={common.brand} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+    <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+    <meta property="og:image:alt" content={copy.landing.headline} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link
       rel="preload"
@@ -82,6 +107,7 @@ const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
       type="font/woff2"
       crossorigin
     />
+    {entities && <script type="application/ld+json" set:html={entities} />}
     <slot name="head" />
   </head>
   <body>
@@ -112,6 +138,25 @@ const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
       </div>
     </header>
     <slot />
-    <SiteFooter label={chrome.footerLabel} links={LEGAL_FOOTER_LINKS[locale]} />
+    <SiteFooter
+      copy={footer}
+      brand={common.brand}
+      home={copy.home}
+      productLinks={[
+        { href: new URL("/", env.PUBLIC_APP_URL).href, label: footer.openApp, hrefLang: frenchOnly },
+        { href: SCHOOL_GUIDE_PATH, label: footer.schoolGuide, hrefLang: frenchOnly },
+      ]}
+      legalLinks={LEGAL_FOOTER_LINKS[locale]}
+      legalNote={frenchOnly && enSiteCatalog.legal.frenchOnlyNote}
+      contactEmail={env.PUBLIC_CONTACT_EMAIL}
+      publisher={PUBLISHER.signature}
+      year={new Date().getFullYear()}
+      languageSwitch={{
+        href: alternate ?? otherCopy.home,
+        label: chrome.languageSwitch,
+        lang: otherLocale,
+        hrefLang: otherLocale,
+      }}
+    />
   </body>
 </html>

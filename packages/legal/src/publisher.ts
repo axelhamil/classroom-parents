@@ -7,6 +7,8 @@ export const PUBLISHER = {
   rcs: "939 291 415 R.C.S. Paris (immatriculé le 20/01/2025)",
   address: "60 rue François Ier, 75008 Paris, France",
   publicationDirector: "Axel Hamilcaro",
+  /** The name the publisher signs with on every page: an individual entrepreneur's name carries the "EI" mention. */
+  signature: "EI Axel Hamilcaro",
 } as const;
 
 /** The host the legal notice must name (LCEN 6-III). */

@@ -9,7 +9,8 @@
     "preview": "vite preview --config preview.config.ts",
     "type-check": "astro check",
     "test": "vitest run",
-    "check:a11y": "playwright test --config a11y/playwright.config.ts"
+    "check:a11y": "playwright test --config a11y/playwright.config.ts",
+    "og:generate": "node og/generate.ts"
   },
   "dependencies": {
     "@astrojs/react": "~7.1.4",

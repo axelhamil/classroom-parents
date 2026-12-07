@@ -4,7 +4,7 @@ export default {
   meta: {
     title: "KeepUpKids: your children's school deadlines, from Google Classroom",
     description:
-      "KeepUpKids helps parents keep track of their children's tests, homework, school trips and forms to sign by reading their Google Classroom in read-only mode, with a reminder before each deadline.",
+      "KeepUpKids reads your children's Google Classroom in read-only mode and reminds you before each test, homework, school trip or form to sign.",
     ogTitle: "KeepUpKids: every school deadline of your children",
     ogDescription:
       "The app reads Google Classroom for you, in read-only mode, and reminds you before each test, homework or school trip.",
@@ -84,7 +84,16 @@ export default {
       dark: "Dark",
       system: "Automatic",
     },
-    footerLabel: "Legal",
+    footer: {
+      tagline: "Your children's school deadlines, read from Google Classroom in read-only mode.",
+      productTitle: "Product",
+      openApp: "Open the app",
+      schoolGuide: "Guide for schools (in French)",
+      legalTitle: "Legal",
+      contactTitle: "Contact",
+      contactLead: "A question, an accessibility issue or a request about your data:",
+      credits: "© {{year}} {{brand}}, published by {{publisher}}",
+    },
     sampleDay: { tomorrow: "Tomorrow", dateWithTime: "{{date}}, {{time}}" },
     sampleCategories: {
       assessment: "Test",
@@ -95,7 +104,14 @@ export default {
   },
   legal: {
     updated: "Last updated: December 7, 2026",
-    noticeLink: "Legal notice (in French)",
+    frenchOnly: {
+      notice: "Legal notice",
+      dataRights: "Your data rights",
+      subProcessors: "Sub-processors",
+      accessibility: "Accessibility",
+      cookies: "Cookies",
+    },
+    frenchOnlyNote: "The last five pages are in French.",
     privacyPolicy: {
       title: "Privacy policy",
       description:

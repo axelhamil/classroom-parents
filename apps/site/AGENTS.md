@@ -9,10 +9,12 @@ apps/site/
   astro.config.ts          Static output, React islands, sitemap, CSP meta, Tailwind through Vite
   src/env.schema.ts        PUBLIC_SITE_URL, PUBLIC_APP_URL (bare origins), PUBLIC_GOOGLE_CLIENT_ID, PUBLIC_CONTACT_EMAIL, validated at build
   src/pages/               index.astro (landing), ecoles.astro (guide for school administrators), legal/[page].astro (the legal pages of @packages/legal), en/ (English landing and legal pages), 404.astro, robots.txt.ts
-  src/layouts/             The one HTML shell: head, SEO, header, legal footer
+  src/layouts/             The one HTML shell: head (SEO, share card, site JSON-LD), header, footer
+  src/seo.ts               Share card size and paths, legal page dates, sitemap hreflang and lastmod
   src/components/          React components rendered at build, two of them hydrated as islands
   public/                  Symlinks to the shared assets in packages/ui and to web-kit's theme-init.js
-  a11y/                    Playwright + axe gate on the built site (preview on port 4182)
+  a11y/                    Playwright gate on the built site (preview on port 4182): axe, footer, SEO head of every sitemap page
+  og/                      Share card generator (`pnpm og:generate`): renders the theme, headline and product sample into public/og/*.png
   vercel.json              Vercel project config: build, clean URLs, security and cache headers
   preview.config.ts        Preview server that serves dist with the vercel.json headers
 ```
@@ -25,7 +27,7 @@ apps/site/
 3. **The theme is `@packages/ui/globals.css` imported, never copied**, and styling stays tokens plus layout classes, as in the app. **Why**: the landing and the app must not drift apart.
 4. **The site imports packages only**, never `modules/` nor another app (`site-imports-only-packages` in `.dependency-cruiser.cjs`). **Why**: it deploys alone, without the api.
 5. **Every URL is built from the validated env or is a path of this site**: canonical, OG, JSON-LD and sitemap from `PUBLIC_SITE_URL`, the sign in call to action from `PUBLIC_APP_URL`; the legal links are the site's own `/legal/*` pages (`LEGAL_PAGE_PATHS`), rendered at build from `@packages/legal`. **Why**: one wrong origin would point search engines and parents at localhost, and Google's brand verification reads the privacy policy on the homepage's domain, in the served HTML.
-6. **Structured data mirrors visible content.** The FAQPage JSON-LD is generated from the same `FAQ_QUESTIONS` list the page renders. **Why**: markup without matching visible text is a contradictory signal.
+6. **Structured data and the sitemap mirror visible content.** The FAQPage JSON-LD is generated from the same `FAQ_QUESTIONS` list the page renders; a `lastmod` or `dateModified` is the date the page shows (`LEGAL_PAGE_UPDATED`, held equal to the subtitle by a test), and a page that shows no date gets none. **Why**: markup without matching visible text is a contradictory signal, and Google ignores a `lastmod` it cannot verify.
 7. **Pages build as files (`about.html`) and the canonical drops the extension**, so a page has one URL: `/about`, the one Vercel's clean URLs serve and the sitemap lists. **Why**: the default directory format makes Astro announce `/about/` while every link says `/about`, two URLs for one page.
 8. **Inline scripts and styles need a CSP hash**: Astro writes them into the CSP `<meta>` at build, so never add an inline `style=` attribute or a script outside Astro's pipeline.
 

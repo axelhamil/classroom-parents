@@ -128,6 +128,41 @@ test.describe("without JavaScript", () => {
     }
   });
 
+  test("labels each group of the footer and keeps its headings under the page's", async ({
+    page,
+  }) => {
+    for (const [path, groups] of [
+      ["/", ["Produit", "Informations légales"]],
+      ["/en", ["Product", "Legal"]],
+    ] as const) {
+      await page.goto(path);
+      const footer = page.getByRole("contentinfo");
+
+      for (const name of groups) {
+        await expect(footer.getByRole("navigation", { name })).toBeVisible();
+        await expect(footer.getByRole("heading", { level: 2, name })).toBeVisible();
+      }
+      await expect(footer.getByRole("heading", { level: 1 })).toHaveCount(0);
+      await expect(footer.getByRole("link", { name: /@/ })).toHaveAttribute("href", /^mailto:/);
+      await expect(footer).toContainText("EI Axel Hamilcaro");
+    }
+  });
+
+  test("marks the French-only pages the English footer links to", async ({ page }) => {
+    await page.goto("/en");
+    const legal = page.getByRole("contentinfo").getByRole("navigation", { name: "Legal" });
+
+    await expect(legal.getByRole("link", { name: "Privacy policy" })).toHaveAttribute(
+      "href",
+      "/en/legal/privacy-policy",
+    );
+    await expect(legal.getByRole("link", { name: "Legal notice" })).toHaveAttribute(
+      "hreflang",
+      "fr",
+    );
+    await expect(page.locator("footer a[lang=fr]")).toHaveAttribute("href", "/");
+  });
+
   test("serves the English policy with its Google user data section", async ({ page }) => {
     await page.goto("/en/legal/privacy-policy");
 

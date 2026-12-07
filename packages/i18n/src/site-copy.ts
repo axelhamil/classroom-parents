@@ -24,15 +24,18 @@ export type SiteLandingCopy = WidenStrings<
   >
 >;
 
+/** The site footer's words, in the French footer's shape; `copyright` and `publisher` hold placeholders. */
+type SiteFooterCopy = WidenStrings<FrSite["footer"]>;
+
 /**
  * What the site's shell and product sample read beyond the landing copy: the language switch, the
- * theme menu, the footer label and the sample's day and category labels. The French site fills it
- * from the `common` and `events` namespaces, the English site from its own catalog.
+ * theme menu, the footer and the sample's day and category labels. The French site fills it from
+ * the `site`, `common` and `events` namespaces, the English site from its own catalog.
  */
 export interface SiteChromeCopy {
   languageSwitch: string;
   theme: { label: string; current: string; light: string; dark: string; system: string };
-  footerLabel: string;
+  footer: SiteFooterCopy;
   sampleDay: { tomorrow: string; dateWithTime: string };
   sampleCategories: { assessment: string; swimming: string; documentDue: string };
   inDays: string;
@@ -41,7 +44,16 @@ export interface SiteChromeCopy {
 /** The headings and footer labels of the English legal pages, whose bodies live in `@packages/legal`. */
 export interface EnLegalCopy {
   updated: string;
-  noticeLink: string;
+  /** The English names of the legal pages that exist in French only, linked from the English footer. */
+  frenchOnly: {
+    notice: string;
+    dataRights: string;
+    subProcessors: string;
+    accessibility: string;
+    cookies: string;
+  };
+  /** Says, under those links, that they open in French. */
+  frenchOnlyNote: string;
   privacyPolicy: { title: string; description: string };
   terms: { title: string; description: string };
 }
