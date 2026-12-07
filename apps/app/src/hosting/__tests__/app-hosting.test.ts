@@ -29,6 +29,28 @@ describe("app hosting", () => {
     expect(served("/sw.js").headers["Cache-Control"]).toBe("no-cache");
   });
 
+  it("keeps a file served under a fixed name a day, then revalidates it in the background", () => {
+    const stable = [
+      "/icons/icon-192.png",
+      "/favicon.svg",
+      "/manifest.webmanifest",
+      "/robots.txt",
+      "/screenshots/week-wide.png",
+    ];
+
+    for (const path of stable) {
+      expect(served(path).headers["Cache-Control"]).toBe(
+        "public, max-age=86400, stale-while-revalidate=604800",
+      );
+    }
+  });
+
+  it("revalidates on every visit what must follow a deploy at once", () => {
+    for (const path of ["/", "/sw.js", "/sw-precache.js", "/theme-init.js", "/iconsx"]) {
+      expect(served(path).headers["Cache-Control"]).toBe("no-cache");
+    }
+  });
+
   it("lets scripts come from the app origin only and fetches reach the api origin", () => {
     const csp = served("/").headers["Content-Security-Policy"];
 
