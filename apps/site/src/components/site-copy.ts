@@ -25,7 +25,7 @@ export const SITE_COPY = {
     chrome: {
       languageSwitch: site.languageSwitch,
       theme: common.theme,
-      footerLabel: common.legalFooter.ariaLabel,
+      footer: site.footer,
       sampleDay: { tomorrow: common.deadline.tomorrow, dateWithTime: common.deadline.dateWithTime },
       sampleCategories: {
         assessment: events.categories.assessment,

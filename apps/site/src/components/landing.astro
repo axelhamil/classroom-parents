@@ -11,7 +11,7 @@ import { ENGLISH_PRIVACY_LINK } from "./legal-pages";
 import { ProductSample } from "./product-sample";
 import { sampleDeadlines } from "./sample-deadlines";
 import { SITE_COPY, type SiteLocale } from "./site-copy";
-import { structuredData } from "./structured-data";
+import { jsonLdScript, structuredData } from "./structured-data";
 
 interface Props {
   locale: SiteLocale;
@@ -24,9 +24,8 @@ const copy = SITE_COPY[locale];
 const { landing, chrome } = copy;
 const signInUrl = new URL("/login?start=google", env.PUBLIC_APP_URL).href;
 const url = new URL(copy.home, env.PUBLIC_SITE_URL).href;
-const jsonLd = JSON.stringify(structuredData({ url, lang: locale, copy: landing })).replaceAll(
-  "<",
-  "\\u003c",
+const jsonLd = jsonLdScript(
+  structuredData({ siteUrl: env.PUBLIC_SITE_URL, url, lang: locale, copy: landing }),
 );
 ---
 

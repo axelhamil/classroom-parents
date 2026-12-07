@@ -6,7 +6,8 @@ import { env } from "../env";
 import SiteLayout from "../layouts/site-layout.astro";
 import { LegalArticle } from "./legal-article";
 import type { LegalPage } from "./legal-pages";
-import type { SiteLocale } from "./site-copy";
+import { SITE_COPY, type SiteLocale } from "./site-copy";
+import { jsonLdScript, legalPageStructuredData } from "./structured-data";
 
 interface Props {
   locale: SiteLocale;
@@ -15,6 +16,17 @@ interface Props {
 
 const { locale, page } = Astro.props;
 const title = `${page.title} | ${frCatalog.common.brand}`;
+const jsonLd = jsonLdScript(
+  legalPageStructuredData({
+    siteUrl: env.PUBLIC_SITE_URL,
+    home: new URL(SITE_COPY[locale].home, env.PUBLIC_SITE_URL).href,
+    url: new URL(page.path, env.PUBLIC_SITE_URL).href,
+    lang: locale,
+    title: page.title,
+    description: page.description,
+    updated: page.updated,
+  }),
+);
 ---
 
 <SiteLayout
@@ -26,6 +38,7 @@ const title = `${page.title} | ${frCatalog.common.brand}`;
   ogDescription={page.description}
   indexed
 >
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <main class={cn(pageContainerVariants({ width: "landing" }), "@container flex flex-col gap-6 pt-4 pb-12 md:gap-8")}>
     <LegalArticle
       title={page.title}

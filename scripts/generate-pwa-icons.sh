@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates every PNG icon of the app from the one source, packages/ui/src/assets/public/favicon.svg:
+# Regenerates every PNG icon of the app, and the favicon.ico of the site, from the one source, packages/ui/src/assets/public/favicon.svg:
 # the rounded tile (any purpose, favicon), a full-bleed tile (apple-touch-icon, maskable, with the mark
 # inside the maskable safe zone) and the white mark alone (monochrome, notification badge). Run it after
 # any change to the source, so the installed icon never drifts from the palette.
@@ -39,4 +39,8 @@ render maskable icon-maskable-512.png 512
 render mark icon-monochrome-512.png 512
 render mark badge-96.png 96
 
-echo "generate-pwa-icons: 8 icons written to ${icons#"$root"/}"
+# favicon.ico: the tile at 16, 32 and 48 px, for the clients that ask for /favicon.ico before reading the head.
+for size in 16 32 48; do rsvg-convert -w "$size" -h "$size" "$work/tile.svg" -o "$work/ico-$size.png"; done
+magick "$work/ico-16.png" "$work/ico-32.png" "$work/ico-48.png" "$icons/../favicon.ico"
+
+echo "generate-pwa-icons: 8 icons and favicon.ico written to ${icons#"$root"/}"

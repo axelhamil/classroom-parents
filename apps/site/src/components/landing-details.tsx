@@ -113,7 +113,7 @@ export function LandingDetails({
           {translatedPrivacy && (
             <TextLink
               href={translatedPrivacy.href}
-              hrefLang={translatedPrivacy.lang}
+              hrefLang={translatedPrivacy.hrefLang}
               lang={translatedPrivacy.lang}
             >
               {translatedPrivacy.label}

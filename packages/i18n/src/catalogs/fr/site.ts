@@ -2,7 +2,7 @@ export default {
   meta: {
     title: "KeepUpKids : les échéances scolaires de vos enfants",
     description:
-      "Contrôles, devoirs, sorties et papiers à signer de vos enfants, lus dans Google Classroom en lecture seule, rangés par semaine, avec une alerte avant chaque échéance.",
+      "Contrôles, devoirs, sorties et papiers à signer de vos enfants, lus dans Google Classroom en lecture seule, avec une alerte avant chaque échéance.",
     ogTitle: "KeepUpKids : toutes les échéances scolaires de vos enfants",
     ogDescription:
       "L'application lit Google Classroom pour vous, en lecture seule, et vous prévient avant chaque contrôle, devoir ou sortie.",
@@ -12,6 +12,16 @@ export default {
   },
   languageSwitch: "English",
   englishPrivacyLink: "Privacy policy (English)",
+  footer: {
+    tagline: "Les échéances scolaires de vos enfants, lues dans Google Classroom en lecture seule.",
+    productTitle: "Produit",
+    openApp: "Ouvrir l'application",
+    schoolGuide: "Guide pour les établissements",
+    legalTitle: "Informations légales",
+    contactTitle: "Contact",
+    contactLead: "Une question, un souci d'accessibilité ou une demande sur vos données :",
+    credits: "© {{year}} {{brand}}, édité par {{publisher}}",
+  },
   cta: "Continuer avec Google",
   headline: "KeepUpKids : les échéances scolaires de vos enfants, sans en oublier une.",
   lead: "Une application gratuite pour les parents. Elle lit le Google Classroom de chaque enfant, range contrôles, devoirs, sorties et papiers à signer dans une même semaine, et vous alerte avant chacun.",
@@ -77,7 +87,7 @@ export default {
   },
   legalPages: {
     notice:
-      "Mentions légales de KeepUpKids : éditeur, directeur de la publication, hébergeur et contact.",
+      "Mentions légales de KeepUpKids : éditeur, directeur de la publication, hébergeur du site et adresse à laquelle nous écrire.",
     dataRights:
       "Vos droits sur les données traitées par KeepUpKids : retirer un enfant, supprimer votre compte, obtenir une copie de vos données.",
     privacyPolicy:
@@ -93,9 +103,9 @@ export default {
   },
   schools: {
     meta: {
-      title: "Autoriser KeepUpKids dans votre établissement Google Workspace for Education",
+      title: "Autoriser KeepUpKids dans Google Workspace for Education",
       description:
-        "Guide pour les administrateurs Google Workspace for Education : autoriser KeepUpKids, en lecture seule sur Google Classroom, pour les comptes élèves de moins de 18 ans, en deux minutes.",
+        "Guide pour les administrateurs Google Workspace for Education : autoriser KeepUpKids en lecture seule sur Classroom pour les élèves de moins de 18 ans.",
       breadcrumb: "Autoriser KeepUpKids",
       audience: "Administrateurs Google Workspace for Education",
     },
