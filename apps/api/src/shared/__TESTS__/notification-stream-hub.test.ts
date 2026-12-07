@@ -83,15 +83,32 @@ describe("NotificationStreamHub", () => {
     expect(received).toEqual(["second"]);
   });
 
-  test("the counter reaches the cap after MAX_STREAMS_PER_USER subscriptions", () => {
+  test("given a user at the cap, when one more stream subscribes, then the oldest is evicted and the newest receives", () => {
     const hub = makeHub();
+    const evicted: number[] = [];
+    const received: number[] = [];
 
-    for (let i = 0; i < MAX_STREAMS_PER_USER; i++) {
-      expect(hub.subscriberCount("u1") >= MAX_STREAMS_PER_USER).toBe(false);
-      hub.subscribe("u1", () => {});
-    }
+    for (let i = 0; i <= MAX_STREAMS_PER_USER; i++)
+      hub.subscribe(
+        "u1",
+        () => received.push(i),
+        () => evicted.push(i),
+      );
+    hub.dispatch(userStreamNotification("u1", EVENTS_CHANGED));
 
-    expect(hub.subscriberCount("u1") >= MAX_STREAMS_PER_USER).toBe(true);
+    expect(evicted).toEqual([0]);
+    expect(hub.subscriberCount("u1")).toBe(MAX_STREAMS_PER_USER);
+    expect(received).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  test("an evicted stream that unsubscribes afterwards leaves the newer ones counted", () => {
+    const hub = makeHub();
+    const unsubscribeOldest = hub.subscribe("u1", () => {});
+    for (let i = 0; i < MAX_STREAMS_PER_USER; i++) hub.subscribe("u1", () => {});
+
+    unsubscribeOldest();
+
+    expect(hub.subscriberCount("u1")).toBe(MAX_STREAMS_PER_USER);
   });
 
   test("a NOTIFY on the listen connection reaches the user named in its payload", async () => {

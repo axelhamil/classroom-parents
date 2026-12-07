@@ -14,6 +14,7 @@
     "check:duplication": "jscpd ./packages ./modules ./apps/api/src ./apps/app/src ./apps/site/src",
     "check:unused": "knip",
     "check:boundaries": "depcruise apps packages modules --config .dependency-cruiser.cjs",
+    "check:audit": "pnpm audit --prod --audit-level high",
     "db:push": "turbo db:push",
     "db:generate": "turbo db:generate",
     "db:migrate": "turbo db:migrate",

@@ -147,6 +147,7 @@ app.route(
     clock: {
       tick: () => di.ClockService.tick(),
       sweep: () => di.ClockService.sweep(),
+      heartbeat: () => di.ClockService.heartbeat(),
     },
   }),
 );
