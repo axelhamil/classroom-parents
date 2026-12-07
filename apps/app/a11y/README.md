@@ -23,7 +23,10 @@ interaction checks a rule engine cannot see. Runs on every PR
   `<main>`, one `<h1>` and no blocking violation (`shell.spec.ts`).
 - **Page width**: every page, a deadline and its edit form included, leaves at
   most 25 % of a 1440 px and a 1920 px screen empty, by its `<main>` and by what
-  it paints (`painted.ts`), and caps none of its cards (`page-width.spec.ts`); pages
+  it paints (`painted.ts`), and caps none of its cards (`page-width.spec.ts`), measured
+  once no request is in flight and no skeleton is left, since a skeleton spans the
+  screen on the first frame and would pass any layout; the history is gated full of
+  past deadlines, its empty state as a lone message; pages
   left out are in `WIDTH_GATE_EXEMPT`, running text and lone messages skip the
   painted check (`RUNNING_TEXT_PAGES`), each with its reason. A deadline leaves no
   hole over 64 px between its parts at 1440 and 1920 px (`event-detail.spec.ts`).

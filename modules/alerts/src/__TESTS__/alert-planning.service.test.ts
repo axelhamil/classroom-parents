@@ -677,6 +677,37 @@ describe("late deadlines", () => {
     expect(dueTimes()).toEqual([paris("2026-11-10", "09:59").toISOString()]);
   });
 
+  it("given an alert due inside the quiet hours and being sent, when the parent edits the reminders, then it keeps its time and version so it is sent once", async () => {
+    const night = new AlertPlanningService(
+      alerts,
+      settings,
+      deadlines,
+      timeZones,
+      mockUnitOfWork().unitOfWork,
+      outbox,
+      mockInstrumentation(),
+      () => paris("2026-11-10", "01:37"),
+    );
+    givenEvent(deadlineOn("2026-11-10", "23:59"));
+    givenEventReminders(days(0, "01:36"), days(1, "18:00"));
+    givenAlerts(
+      existingAlert({
+        origin: "user",
+        reminder: "d0@01:36",
+        date: "2026-11-10",
+        time: "01:36",
+        deadlineAt: paris("2026-11-10", "23:59"),
+      }),
+    );
+
+    await night.replan({ ...planned, actorUserId: PARENT });
+
+    expect(dueTimes()).toEqual([paris("2026-11-10", "01:36").toISOString()]);
+    expect(saved()?.get("version")).toBe(1);
+    expect(saved()?.get("status").value).toBe("pending");
+    expect(enqueuedEvents(outbox)).toEqual([]);
+  });
+
   it("given the late alert is already planned, then a replan keeps it as is", async () => {
     givenEvent(deadlineOn("2026-11-10", "18:00"));
     givenAlerts(

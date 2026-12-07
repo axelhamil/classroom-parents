@@ -87,6 +87,17 @@ export const REVIEW_EVENT = {
   checklist: { done: [], removed: [], extra: [] },
 };
 
+/** A hundred past deadlines, one a day back from yesterday, alternating children: a long history. */
+export const PAST_EVENTS = Array.from({ length: 100 }, (_, index) => ({
+  ...REVIEW_EVENT,
+  id: `9c8b7a6d-5e4f-4a3b-8c2d-${String(index).padStart(12, "0")}`,
+  childId: index % 2 === 0 ? LEA.id : MAXIMILIEN.id,
+  title: index === 0 ? REVIEW_EVENT.title : `Exercices ${index} page ${index + 100}`,
+  status: "confirmed",
+  deadlineDate: inDays(-1 - index),
+  deadlineAt: `${inDays(-1 - index)}T07:00:00.000Z`,
+}));
+
 const BUSY_TITLES = ["Fiche de fractions", "Lire le chapitre 3", "Contrôle de géographie"];
 
 /** Three deadlines on each of the next six days, alternating children: enough to scroll every view. */

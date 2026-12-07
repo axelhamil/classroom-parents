@@ -1,7 +1,7 @@
 import type { AuditedPage } from "@packages/test/a11y";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./csp";
-import { LEA, REVIEW_EVENT, serveFamily } from "./events-fixtures";
+import { LEA, MAXIMILIEN, PAST_EVENTS, REVIEW_EVENT, serveFamily } from "./events-fixtures";
 import { AUTHENTICATED_PAGES, PUBLIC_PAGES, RUNNING_TEXT_PAGES, WIDTH_GATE_EXEMPT } from "./pages";
 import { paintedEmptyShare, paintedRects } from "./painted";
 import { STORAGE_STATE } from "./playwright.config";
@@ -16,9 +16,14 @@ async function serveReviewEvent(page: Page): Promise<void> {
   await serveFamily(page, { children: [LEA], events: [REVIEW_EVENT] });
 }
 
+async function servePastDeadlines(page: Page): Promise<void> {
+  await serveFamily(page, { children: [LEA, MAXIMILIEN], events: PAST_EVENTS });
+}
+
 const DEADLINE_PAGES: readonly AuditedPage[] = [
   { name: "deadline", path: `/events/${REVIEW_EVENT.id}`, prepare: serveReviewEvent },
   { name: "edit a deadline", path: `/events/${REVIEW_EVENT.id}/edit`, prepare: serveReviewEvent },
+  { name: "history, past deadlines", path: "/?tab=history", prepare: servePastDeadlines },
 ];
 
 function gated(pages: readonly AuditedPage[]): AuditedPage[] {
@@ -51,11 +56,50 @@ async function cappedCards(page: Page): Promise<number> {
     );
 }
 
+const QUIET_MS = 500;
+
+/**
+ * Counts the requests still in flight and when the last one settled. The user stream stays open
+ * for the page's life, so it is left out.
+ */
+function trackRequests(page: Page): () => { pending: number; quietFor: number } {
+  const pending = new Set<unknown>();
+  let lastSettled = Date.now();
+  const settle = (request: unknown) => {
+    if (pending.delete(request)) lastSettled = Date.now();
+  };
+
+  page.on("request", (request) => {
+    if (request.headers().accept !== "text/event-stream") pending.add(request);
+  });
+  page.on("requestfinished", settle);
+  page.on("requestfailed", settle);
+
+  return () => ({ pending: pending.size, quietFor: Date.now() - lastSettled });
+}
+
+/**
+ * A loading skeleton spans the screen on the first frame, so a page measured then passes whatever
+ * it lays out once its data came. Measured only once nothing loads and no skeleton is left.
+ */
+async function expectSettled(page: Page, network: ReturnType<typeof trackRequests>) {
+  await expect(async () => {
+    const { pending, quietFor } = network();
+
+    expect(pending).toBe(0);
+    expect(quietFor).toBeGreaterThanOrEqual(QUIET_MS);
+    await expect(page.locator("main [data-slot^=skeleton]")).toHaveCount(0, { timeout: 0 });
+  }).toPass({ intervals: [QUIET_MS / 2] });
+}
+
 async function expectFillsTheScreen(page: Page, target: AuditedPage): Promise<void> {
+  const network = trackRequests(page);
+
   await target.prepare?.(page);
   await page.goto(target.path);
   await expect(page).toHaveURL(new RegExp(`${target.path.replace("?", "\\?")}$`));
   await expect(page.locator("main")).toHaveCount(1);
+  await expectSettled(page, network);
 
   // Polled: a page swapped in after the first paint (the signed-in 404 inside the shell)
   // detaches the first <main> mid-measure.
