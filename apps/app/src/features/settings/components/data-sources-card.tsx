@@ -1,3 +1,4 @@
+import { SUB_PROCESSORS } from "@packages/legal/sub-processors";
 import { Button } from "@packages/ui/components/ui/button";
 import { Item, ItemContent, ItemGroup, ItemTitle } from "@packages/ui/components/ui/item";
 import { SettingsGroup } from "@packages/ui/components/ui/settings";
@@ -5,7 +6,6 @@ import { TypographyMuted } from "@packages/ui/components/ui/typography";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { SUB_PROCESSOR_KEYS } from "../../../shared/sub-processor-labels";
-import { SUB_PROCESSORS } from "../../../shared/sub-processors.config";
 
 export function DataSourcesCard() {
   const { t } = useTranslation("settings");

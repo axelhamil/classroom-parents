@@ -5,6 +5,7 @@ export interface CookieInfo {
   retention: string;
 }
 
+/** Every cookie the app sets, as the cookies page lists them; the site sets none. */
 export const COOKIE_INVENTORY: readonly CookieInfo[] = [
   {
     name: "better-auth.session_token",

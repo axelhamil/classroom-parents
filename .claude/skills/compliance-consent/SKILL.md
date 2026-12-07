@@ -16,7 +16,7 @@ Compliance infra, not DDD: a service over a store, no aggregate.
 - **Settings** come from `application/config/rgpd-settings.ts` (built from env, validated at boot), never read from `env` inside the service.
 - **Proof**: `rgpd.service.test.ts` (scenarios per rule) and `pnpm --filter api check:wipe-rollback` (rollback, cascade of every user-owned table, outbox purge, grace period and the Google-only fresh-session request, against Postgres).
 
-## Legal pages and sub-processors (`apps/app`)
+## Legal pages and sub-processors (`packages/legal`, `apps/app`, `apps/site`)
 
-- Routes under `src/features/legal/` and `src/features/privacy/`, listed once in `src/shared/legal-routes.ts` (footer and a11y gate read it).
-- The sub-processors register is `src/shared/sub-processors.config.ts`, labels in `sub-processor-labels.ts`. A new third party that receives personal data is added there in the same change that wires it.
+- Legal pages: prose, publisher, cookie inventory and page paths in `packages/legal` (one source); the app routes them under `src/features/legal/` (footer list `src/shared/legal-routes.ts`), the site builds them as static HTML at `apps/site/src/pages/legal/[page].astro`. Privacy settings under `src/features/privacy/`.
+- The sub-processors register is `packages/legal/src/sub-processors.ts`, labels in `apps/app/src/shared/sub-processor-labels.ts`. A new third party that receives personal data is added there in the same change that wires it.

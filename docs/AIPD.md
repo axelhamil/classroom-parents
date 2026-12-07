@@ -75,7 +75,7 @@ Jamais envoyés : nom de famille, identifiant Google, notes, jetons d'accès.
 ## 7. Sous-traitants et transferts hors UE
 
 - Anthropic, PBC (États-Unis) : clauses contractuelles types, aucun entraînement sur les entrées, ZDR à obtenir par écrit (`docs/DEPLOY.md`, étape 8). Statut ZDR : non demandée au 7 décembre 2026.
-- Registre : `apps/app/src/shared/sub-processors.config.ts`, page publique `/legal/sub-processors`.
+- Registre : `packages/legal/src/sub-processors.ts`, page publique `/legal/sub-processors`.
 - Analyse du transfert (accès des autorités américaines) : `[à compléter]`.
 
 ## 8. Droits des personnes

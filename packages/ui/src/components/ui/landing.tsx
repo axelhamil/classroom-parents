@@ -196,6 +196,7 @@ const landingSectionVariants = cva("flex min-w-0 flex-col gap-5", {
   variants: {
     span: {
       column: "",
+      wide: "lg:col-span-2",
       closing: "items-center text-center lg:col-span-2",
     },
   },

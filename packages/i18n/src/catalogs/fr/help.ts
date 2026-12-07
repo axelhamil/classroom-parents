@@ -45,7 +45,7 @@ export default {
         scopes: "Autorisations demandées, toutes en lecture seule :",
         scope: "- {{scope}}",
         readOnly:
-          "L'application ne fait que lire : elle n'écrit, ne publie et ne modifie jamais rien dans Classroom. Pour ces données de mineurs, elle ne garde que le titre, le type et la date de chaque échéance, sans publicité ni revente, et le parent peut tout effacer à tout moment.",
+          "L'application ne fait que lire : elle n'écrit, ne publie et ne modifie jamais rien dans Classroom. Pour ces données de mineurs, elle garde la liste des cours, le titre, la date limite et l'état rendu de chaque devoir, et pour chaque échéance son titre, une courte description, sa catégorie, sa date, le passage de l'annonce d'où vient la date (300 caractères au plus, avec ses deux phrases voisines, prénoms, e-mails, téléphones et liens masqués) et ce que l'annonce demande de payer, signer, rendre ou apporter ; jamais le texte entier d'une annonce. Sans publicité ni revente, et le parent peut tout effacer à tout moment.",
         guide: "Guide pas à pas pour l'administrateur : {{url}}",
         privacy: "Politique de confidentialité : {{url}}",
         subProcessors: "Sous-traitants : {{url}}",

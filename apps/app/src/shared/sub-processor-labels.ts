@@ -1,6 +1,6 @@
-import type { SubProcessorId } from "./sub-processors.config";
+import type { SubProcessorId } from "@packages/legal/sub-processors";
 
-// The register in `sub-processors.config.ts` stays English (it restates the
+// The register in `@packages/legal/sub-processors` stays English (it restates the
 // signed DPA), but `purpose` and `region` are the two fields a user actually
 // reads, on the privacy settings card and on the public register page. Both
 // read the same keys, so the two surfaces can never drift apart. They live in

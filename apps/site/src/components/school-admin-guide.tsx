@@ -35,6 +35,7 @@ export interface SchoolAdminGuideProps {
   privacyUrl: string;
   subProcessorsUrl: string;
   contactEmail: string;
+  storedData: string;
   children: ReactNode;
 }
 
@@ -43,6 +44,7 @@ export function SchoolAdminGuide({
   privacyUrl,
   subProcessorsUrl,
   contactEmail,
+  storedData,
   children,
 }: SchoolAdminGuideProps) {
   return (
@@ -93,6 +95,7 @@ export function SchoolAdminGuide({
 
         <SectionCard title={copy.reads.title}>
           <TypographyP>{copy.reads.body}</TypographyP>
+          <TypographyP>{storedData}</TypographyP>
         </SectionCard>
 
         <SectionCard title={copy.never.title}>

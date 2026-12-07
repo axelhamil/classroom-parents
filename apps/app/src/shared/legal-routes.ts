@@ -1,3 +1,4 @@
+import { LEGAL_PAGE_IDS, LEGAL_PAGE_PATHS, type LegalPageId } from "@packages/legal/legal-pages";
 import {
   AccessibilityIcon,
   CookiesIcon,
@@ -10,28 +11,23 @@ import {
 } from "@packages/ui/components/ui/icons";
 
 export interface LegalRoute {
-  to: string;
-  labelKey:
-    | "legal.routes.notice"
-    | "legal.routes.dataRights"
-    | "legal.routes.privacyPolicy"
-    | "legal.routes.terms"
-    | "legal.routes.subProcessors"
-    | "legal.routes.accessibility"
-    | "legal.routes.cookies";
+  to: (typeof LEGAL_PAGE_PATHS)[LegalPageId];
+  labelKey: `legal.routes.${LegalPageId}`;
   icon: Icon;
 }
 
-export const LEGAL_ROUTES: readonly LegalRoute[] = [
-  { to: "/legal/notice", labelKey: "legal.routes.notice", icon: LegalNoticeIcon },
-  { to: "/legal/data-rights", labelKey: "legal.routes.dataRights", icon: PrivacyIcon },
-  { to: "/legal/privacy-policy", labelKey: "legal.routes.privacyPolicy", icon: DocumentIcon },
-  { to: "/legal/terms", labelKey: "legal.routes.terms", icon: TermsIcon },
-  { to: "/legal/sub-processors", labelKey: "legal.routes.subProcessors", icon: SubProcessorsIcon },
-  {
-    to: "/legal/accessibility",
-    labelKey: "legal.routes.accessibility",
-    icon: AccessibilityIcon,
-  },
-  { to: "/legal/cookies", labelKey: "legal.routes.cookies", icon: CookiesIcon },
-];
+const LEGAL_ICONS = {
+  notice: LegalNoticeIcon,
+  dataRights: PrivacyIcon,
+  privacyPolicy: DocumentIcon,
+  terms: TermsIcon,
+  subProcessors: SubProcessorsIcon,
+  accessibility: AccessibilityIcon,
+  cookies: CookiesIcon,
+} as const satisfies Record<LegalPageId, Icon>;
+
+export const LEGAL_ROUTES: readonly LegalRoute[] = LEGAL_PAGE_IDS.map((id) => ({
+  to: LEGAL_PAGE_PATHS[id],
+  labelKey: `legal.routes.${id}`,
+  icon: LEGAL_ICONS[id],
+}));

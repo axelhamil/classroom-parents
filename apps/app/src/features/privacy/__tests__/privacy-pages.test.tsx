@@ -47,7 +47,7 @@ describe("privacy pages", () => {
 
     expect(html).toContain("Limited Use");
     expect(html).toContain("Anthropic");
-    expect(html).toContain("contact@example.com");
+    expect(html).toContain("contact@keepupkids.com");
   });
 
   it("/settings/privacy names Anthropic as a sub-processor, links the policy and the data rights, and keeps the details one tap away", async () => {

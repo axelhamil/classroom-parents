@@ -150,9 +150,7 @@ export default {
       subtitle: "Uniquement les cookies nécessaires · Dernière mise à jour : 10 novembre 2026",
       tableCaption: "Cookies déposés par l'application",
       table: {
-        name: "Nom",
         provider: "Fournisseur",
-        purpose: "Finalité",
         retention: "Conservation",
       },
     },
@@ -169,8 +167,6 @@ export default {
       subtitle: "RGPD article 28 · Dernière mise à jour : 7 décembre 2026",
       tableCaption: "Prestataires qui traitent des données pour faire fonctionner le service",
       table: {
-        name: "Nom",
-        purpose: "Finalité",
         region: "Région / base de transfert",
         dpa: "Accord de traitement",
       },
@@ -179,17 +175,20 @@ export default {
       google: {
         purpose:
           "Connexion avec Google, lecture seule des cours, annonces et devoirs Google Classroom",
-        region: "États-Unis (certifié EU DPF)",
+        region:
+          "États-Unis (certifié EU DPF) ; Google ne propose pas de région européenne pour la connexion ni pour l'API Classroom",
       },
       anthropic: {
         purpose:
           "Lecture des annonces (prénoms, e-mails, téléphones et liens retirés), des documents que vous partagez (photo, PDF, texte), des échéances écrites en langage courant et traductions à votre demande ; sans entraînement des modèles, effacé sous 30 jours (jusqu'à 2 ans si signalé comme contraire à sa politique d'usage)",
-        region: "États-Unis (clauses contractuelles types)",
+        region:
+          "États-Unis (clauses contractuelles types) ; son API ne propose pas de traitement dans l'Union européenne",
       },
       resend: {
         purpose:
           "Envoi des e-mails, dont les alertes quand aucun appareil ne reçoit les notifications",
-        region: "États-Unis (certifié EU DPF)",
+        region:
+          "Envoi depuis l'Union européenne (Irlande) ; compte, métadonnées et journaux d'envoi conservés aux États-Unis par Resend (certifié EU DPF)",
       },
       vercel: {
         purpose:
@@ -206,7 +205,8 @@ export default {
       cloudflare: {
         purpose:
           "Gestion du nom de domaine et transfert des messages écrits à l'adresse de contact ; aucune donnée de l'application",
-        region: "Réseau mondial ; Cloudflare, Inc. (États-Unis), certifié EU DPF",
+        region:
+          "Réseau mondial, sans région européenne pour le DNS ni le transfert des e-mails ; Cloudflare, Inc. (États-Unis), certifié EU DPF",
       },
     },
     accept: {
