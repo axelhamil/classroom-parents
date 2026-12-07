@@ -59,7 +59,7 @@ export default {
     data: {
       question: "Que deviennent les données de mes enfants ?",
       answer:
-        "Seuls le titre, le type et la date de chaque échéance sont gardés, pour vous les afficher et vous prévenir.",
+        "Pour afficher les échéances et prévenir les parents, KeepUpKids garde pour chaque échéance son titre, une courte description, sa catégorie et sa date ; le passage de l'annonce d'où vient la date (jamais plus de 300 caractères), avec la phrase qui le précède et celle qui le suit (jamais plus de 200 caractères chacune), prénoms, adresses e-mail, numéros de téléphone et liens masqués ; et ce que l'annonce demande de payer, signer, rendre ou apporter. Elle garde aussi la liste des cours et, pour chaque devoir, son titre, sa date limite et s'il est rendu. Le texte des annonces n'est jamais conservé en entier.",
       link: "Lire la politique de confidentialité",
     },
     deletion: {
@@ -131,15 +131,15 @@ export default {
     },
     reads: {
       title: "Ce que l'application lit",
-      body: "Les cours, les annonces et les devoirs de l'élève, pour en extraire les échéances : contrôles, devoirs à rendre, sorties, papiers à signer. Elle n'en garde que le titre, le type et la date.",
+      body: "Les cours, les annonces et les devoirs de l'élève, pour en extraire les échéances : contrôles, devoirs à rendre, sorties, papiers à signer.",
     },
     never: {
       title: "Ce qu'elle ne fait jamais",
       write: "Elle n'écrit, ne publie et ne modifie rien dans Classroom.",
-      keep: "Elle ne garde ni note, ni travail rendu, ni message.",
+      keep: "Elle ne garde ni note, ni travail rendu, ni le texte entier d'une annonce.",
       ads: "Aucune publicité, aucune revente de données.",
       erase:
-        "Elle ne garde rien après la déconnexion d'un enfant : l'accès Google est révoqué et ses données supprimées.",
+        "Quand un parent retire un enfant, l'accès Google est révoqué et ses données effacées aussitôt.",
     },
     data: {
       title: "Où vont les données",
