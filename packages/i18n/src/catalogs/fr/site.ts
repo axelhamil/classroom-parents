@@ -11,6 +11,7 @@ export default {
     audience: "Parents d'élèves",
   },
   languageSwitch: "English",
+  englishPrivacyLink: "Privacy policy (English)",
   cta: "Continuer avec Google",
   headline: "KeepUpKids : les échéances scolaires de vos enfants, sans en oublier une.",
   lead: "Une application gratuite pour les parents. Elle lit le Google Classroom de chaque enfant, range contrôles, devoirs, sorties et papiers à signer dans une même semaine, et vous alerte avant chacun.",

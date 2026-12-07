@@ -24,6 +24,7 @@ import { TextLink } from "@packages/ui/components/ui/text-link";
 import { TypographyP } from "@packages/ui/components/ui/typography";
 import { GoogleCta } from "./google-cta";
 import { SCHOOL_GUIDE_PATH } from "./school-admin-guide";
+import type { FooterLink } from "./site-footer";
 
 const PROOFS = [
   { key: "family", icon: FamilyIcon },
@@ -47,9 +48,15 @@ export interface LandingDetailsProps {
   copy: SiteLandingCopy;
   signInUrl: string;
   privacyUrl: string;
+  translatedPrivacy?: FooterLink;
 }
 
-export function LandingDetails({ copy, signInUrl, privacyUrl }: LandingDetailsProps) {
+export function LandingDetails({
+  copy,
+  signInUrl,
+  privacyUrl,
+  translatedPrivacy,
+}: LandingDetailsProps) {
   return (
     <LandingSheet>
       <LandingSection aria-labelledby="proofs-title">
@@ -103,6 +110,15 @@ export function LandingDetails({ copy, signInUrl, privacyUrl }: LandingDetailsPr
         <TypographyP className="max-w-measure">{copy.googleData.limitedUse}</TypographyP>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <TextLink href={privacyUrl}>{copy.googleData.privacyLink}</TextLink>
+          {translatedPrivacy && (
+            <TextLink
+              href={translatedPrivacy.href}
+              hrefLang={translatedPrivacy.lang}
+              lang={translatedPrivacy.lang}
+            >
+              {translatedPrivacy.label}
+            </TextLink>
+          )}
           <TextLink href={GOOGLE_USER_DATA_POLICY}>{copy.googleData.policyLink}</TextLink>
         </div>
       </LandingSection>

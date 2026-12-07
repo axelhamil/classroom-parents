@@ -6,6 +6,7 @@ import { cn } from "@packages/ui/libs/utils.js";
 export interface FooterLink {
   href: string;
   label: string;
+  lang?: string;
 }
 
 export interface SiteFooterProps {
@@ -25,7 +26,14 @@ export function SiteFooter({ label, links }: SiteFooterProps) {
           )}
         >
           {links.map((link) => (
-            <NavLink key={link.href} size="sm" variant="plain" href={link.href}>
+            <NavLink
+              key={link.href}
+              size="sm"
+              variant="plain"
+              href={link.href}
+              hrefLang={link.lang}
+              lang={link.lang}
+            >
               {link.label}
             </NavLink>
           ))}

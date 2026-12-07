@@ -7,6 +7,7 @@ import { env } from "../env";
 import SiteLayout from "../layouts/site-layout.astro";
 import { HeroCopy } from "./hero-copy";
 import { LandingDetails } from "./landing-details";
+import { ENGLISH_PRIVACY_LINK } from "./legal-pages";
 import { ProductSample } from "./product-sample";
 import { sampleDeadlines } from "./sample-deadlines";
 import { SITE_COPY, type SiteLocale } from "./site-copy";
@@ -48,6 +49,11 @@ const jsonLd = JSON.stringify(structuredData({ url, lang: locale, copy: landing 
         deadlines={sampleDeadlines(copy)}
       />
     </LandingHero>
-    <LandingDetails copy={landing} signInUrl={signInUrl} privacyUrl={privacyUrl} />
+    <LandingDetails
+      copy={landing}
+      signInUrl={signInUrl}
+      privacyUrl={privacyUrl}
+      translatedPrivacy={locale === "fr" ? ENGLISH_PRIVACY_LINK : undefined}
+    />
   </main>
 </SiteLayout>
