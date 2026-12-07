@@ -6,6 +6,7 @@ import "./types";
 
 export { default as enSiteCatalog } from "./catalogs/en/site";
 export { default as frCatalog, NAMESPACES, type Namespace } from "./catalogs/fr";
+export { default as frAppCatalog } from "./catalogs/fr/app";
 export { type CreateI18nOptions, createI18n, fixedT, i18nFor } from "./create-instance";
 export {
   type DeadlineWhen,
@@ -18,7 +19,7 @@ export {
   wallTimeLabel,
   withWallTime,
 } from "./deadline-format";
-export { loadCatalog, type Resources } from "./load-catalog";
+export { type AppResources, loadAppCatalog, loadCatalog, type Resources } from "./load-catalog";
 export {
   DEFAULT_LOCALE,
   intlLocale,

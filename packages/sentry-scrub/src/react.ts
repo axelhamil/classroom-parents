@@ -35,5 +35,4 @@ export function captureError(error: unknown, context?: Record<string, unknown>):
   });
 }
 
-export const ErrorBoundary = Sentry.ErrorBoundary;
 export const reactErrorHandler = Sentry.reactErrorHandler;

@@ -1,4 +1,4 @@
-import { frCatalog } from "@packages/i18n";
+import { frAppCatalog } from "@packages/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@packages/ui/components/ui/card";
 import {
   DescriptionDetails,
@@ -16,7 +16,7 @@ import {
 import { COOKIE_INVENTORY, type CookieInfo } from "../cookies";
 import type { LegalProseProps } from "../legal-prose";
 
-const copy = frCatalog.common.legal.cookies;
+const copy = frAppCatalog.common.legal.cookies;
 
 interface CookieCardProps {
   cookie: CookieInfo;
