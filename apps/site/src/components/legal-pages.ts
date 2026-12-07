@@ -84,8 +84,18 @@ export const EN_LEGAL_PAGES: readonly LegalPage[] = EN_LEGAL_PAGE_IDS.map((id) =
   Body: EN_PAGES[id],
 }));
 
+/** The English policy, linked from the French pages so a reviewer reaching the root homepage finds it. */
+export const ENGLISH_PRIVACY_LINK = {
+  href: EN_LEGAL_PAGE_PATHS.privacyPolicy,
+  label: frCatalog.site.englishPrivacyLink,
+  lang: "en",
+};
+
 export const LEGAL_FOOTER_LINKS = {
-  fr: LEGAL_PAGE_IDS.map((id) => ({ href: LEGAL_PAGE_PATHS[id], label: legal.routes[id] })),
+  fr: LEGAL_PAGE_IDS.flatMap((id) => [
+    { href: LEGAL_PAGE_PATHS[id], label: legal.routes[id] },
+    ...(id === "privacyPolicy" ? [ENGLISH_PRIVACY_LINK] : []),
+  ]),
   en: [
     ...EN_LEGAL_PAGE_IDS.map((id) => ({ href: EN_LEGAL_PAGE_PATHS[id], label: enLegal[id].title })),
     { href: LEGAL_PAGE_PATHS.notice, label: enLegal.noticeLink },

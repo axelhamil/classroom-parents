@@ -112,6 +112,22 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("main")).toContainText("never generates images");
   });
 
+  test("links the English policy from the French homepage, in the footer and the Google data section", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    for (const scope of [
+      page.locator("footer"),
+      page.getByRole("region", { name: /données Google/ }),
+    ]) {
+      const link = scope.getByRole("link", { name: "Privacy policy (English)" });
+      await expect(link).toHaveAttribute("href", "/en/legal/privacy-policy");
+      await expect(link).toHaveAttribute("hreflang", "en");
+      await expect(link).toHaveAttribute("lang", "en");
+    }
+  });
+
   test("serves the English policy with its Google user data section", async ({ page }) => {
     await page.goto("/en/legal/privacy-policy");
 
