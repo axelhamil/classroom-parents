@@ -196,6 +196,8 @@
   /* Running text holds 70 characters per line, the middle of the 65 to 75 readable measure. The text block carries it, never the page. */
   --reading-measure: 70ch;
   --page-form-width: calc(28rem + 2 * var(--page-gutter));
+  /* A guided step in its card: room for a field and its hint, a list of three lines and two buttons side by side. */
+  --page-step-width: calc(36rem + 2 * var(--page-gutter));
   /* The list of settings sections beside the open one: holds "Confidentialité" with its icon and room to breathe. */
   --settings-sidebar-width: 15rem;
   /* The narrowest a section of a page reads well at: below twice this, sections stack in one column. */
@@ -1123,6 +1125,7 @@
 
   --container-measure: var(--reading-measure);
   --container-form: var(--page-form-width);
+  --container-step: var(--page-step-width);
   /* From about 1800px of screen, a grid of cards gets a fourth column. */
   --container-ultrawide: 105rem;
   --spacing-scroll-region: var(--scroll-region-height);

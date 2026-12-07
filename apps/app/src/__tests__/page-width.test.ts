@@ -7,10 +7,11 @@ const APP = fileURLToPath(new URL("..", import.meta.url));
 const UI = fileURLToPath(new URL("../../../../packages/ui/src/components/ui", import.meta.url));
 
 const PAGE_MAX_WIDTH =
-  /\bmax-w-(?:\[|\(|(?:3xs|2xs|xs|sm|md|lg|xl|[2-7]xl|prose|screen|reading|form|settings|ultrawide)\b)/;
+  /\bmax-w-(?:\[|\(|(?:3xs|2xs|xs|sm|md|lg|xl|[2-7]xl|prose|screen|reading|form|step|settings|ultrawide)\b)/;
 
 const BOUNDED_PRIMITIVES: Record<string, string> = {
-  "page-container.tsx": "declares the page widths left bounded: a lone form, the paper sheet",
+  "page-container.tsx":
+    "declares the page widths left bounded: a lone form, a guided step, the paper sheet",
   "landing.tsx": "the marketing site's hero copy",
   "empty.tsx": "a lone message under its icon",
   "dialog.tsx": "an overlay floats over the page",
