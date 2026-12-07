@@ -1,4 +1,4 @@
-import { frCatalog } from "@packages/i18n";
+import { frAppCatalog } from "@packages/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@packages/ui/components/ui/card";
 import {
   DescriptionDetails,
@@ -13,7 +13,7 @@ import type { LegalProseProps } from "../legal-prose";
 import { SUB_PROCESSORS, type SubProcessor } from "../sub-processors";
 import { ContactLink } from "./contact-link";
 
-const copy = frCatalog.common.legal.subProcessors;
+const copy = frAppCatalog.common.legal.subProcessors;
 
 interface SubProcessorCardProps {
   subProcessor: SubProcessor;

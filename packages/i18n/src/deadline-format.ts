@@ -1,8 +1,8 @@
-import frCatalog from "./catalogs/fr";
+import common from "./catalogs/fr/common";
 
 const LOCALE = "fr-FR";
 const DAY_MS = 86_400_000;
-const copy = frCatalog.common.deadline;
+const copy = common.deadline;
 
 type Placeholders<Template extends string> =
   Template extends `${string}{{${infer Name}}}${infer Rest}` ? Name | Placeholders<Rest> : never;
