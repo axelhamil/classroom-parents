@@ -2,7 +2,7 @@ import {
   createI18n,
   DEFAULT_LOCALE,
   type Locale,
-  loadCatalog,
+  loadAppCatalog,
   resolveLocale,
 } from "@packages/i18n";
 import type { i18n as I18nInstance } from "i18next";
@@ -33,7 +33,7 @@ export function getI18n(): I18nInstance | undefined {
 }
 
 async function bootInstance(locale: Locale): Promise<I18nInstance> {
-  const resources = await loadCatalog(locale);
+  const resources = await loadAppCatalog(locale);
   const instance = await createI18n({ locale, resources });
 
   syncDocumentLang(locale);
@@ -77,7 +77,7 @@ export async function initI18n(captureError: CaptureError): Promise<I18nInstance
 export async function changeLocale(instance: I18nInstance, locale: Locale): Promise<void> {
   if (instance.language === locale) return;
   if (!instance.hasResourceBundle(locale, "common")) {
-    const resources = await loadCatalog(locale);
+    const resources = await loadAppCatalog(locale);
     for (const [namespace, bundle] of Object.entries(resources)) {
       instance.addResourceBundle(locale, namespace, bundle);
     }

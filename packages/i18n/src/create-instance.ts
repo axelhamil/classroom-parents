@@ -6,7 +6,7 @@ import "./types";
 
 export interface CreateI18nOptions {
   locale: Locale;
-  resources: Resources;
+  resources: Partial<Resources>;
 }
 
 export async function createI18n({ locale, resources }: CreateI18nOptions): Promise<i18n> {

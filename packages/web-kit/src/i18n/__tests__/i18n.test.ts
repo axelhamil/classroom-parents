@@ -1,10 +1,10 @@
-import { createI18n, loadCatalog, resolveLocale } from "@packages/i18n";
+import { createI18n, loadAppCatalog, resolveLocale } from "@packages/i18n";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { initI18n } from "../i18n";
 
 vi.mock("@packages/i18n", () => ({
   createI18n: vi.fn(),
-  loadCatalog: vi.fn(),
+  loadAppCatalog: vi.fn(),
   resolveLocale: vi.fn(),
   DEFAULT_LOCALE: "en",
 }));
@@ -29,7 +29,7 @@ describe("initI18n", () => {
 
   it("resolves the instance for the detected locale on the happy path", async () => {
     vi.mocked(resolveLocale).mockReturnValue("fr");
-    vi.mocked(loadCatalog).mockResolvedValue({ common: {} } as never);
+    vi.mocked(loadAppCatalog).mockResolvedValue({ common: {} } as never);
     const instance = fakeInstance();
     vi.mocked(createI18n).mockResolvedValue(instance as never);
 
@@ -43,7 +43,7 @@ describe("initI18n", () => {
   it("falls back to DEFAULT_LOCALE and reports the failure when the catalog fetch rejects once", async () => {
     vi.mocked(resolveLocale).mockReturnValue("fr");
     const boom = new Error("chunk load failed");
-    vi.mocked(loadCatalog)
+    vi.mocked(loadAppCatalog)
       .mockRejectedValueOnce(boom)
       .mockResolvedValueOnce({ common: {} } as never);
     const fallbackInstance = fakeInstance();
@@ -61,7 +61,7 @@ describe("initI18n", () => {
     vi.mocked(resolveLocale).mockReturnValue("fr");
     const first = new Error("primary failure");
     const second = new Error("fallback failure");
-    vi.mocked(loadCatalog).mockRejectedValueOnce(first).mockRejectedValueOnce(second);
+    vi.mocked(loadAppCatalog).mockRejectedValueOnce(first).mockRejectedValueOnce(second);
 
     await expect(initI18n(captureError)).rejects.toThrow(second);
     expect(captureError).toHaveBeenCalledTimes(2);
