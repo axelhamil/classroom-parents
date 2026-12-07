@@ -1,0 +1,53 @@
+---
+import { frCatalog } from "@packages/i18n";
+import { LandingHero } from "@packages/ui/components/ui/landing";
+import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
+import { cn } from "@packages/ui/libs/utils.js";
+import { env } from "../env";
+import SiteLayout from "../layouts/site-layout.astro";
+import { HeroCopy } from "./hero-copy";
+import { LandingDetails } from "./landing-details";
+import { ProductSample } from "./product-sample";
+import { sampleDeadlines } from "./sample-deadlines";
+import { SITE_COPY, type SiteLocale } from "./site-copy";
+import { structuredData } from "./structured-data";
+
+interface Props {
+  locale: SiteLocale;
+  alternate: string;
+  privacyUrl: string;
+}
+
+const { locale, alternate, privacyUrl } = Astro.props;
+const copy = SITE_COPY[locale];
+const { landing, chrome } = copy;
+const signInUrl = new URL("/login?start=google", env.PUBLIC_APP_URL).href;
+const url = new URL(copy.home, env.PUBLIC_SITE_URL).href;
+const jsonLd = JSON.stringify(structuredData({ url, lang: locale, copy: landing })).replaceAll(
+  "<",
+  "\\u003c",
+);
+---
+
+<SiteLayout
+  locale={locale}
+  alternate={alternate}
+  title={landing.meta.title}
+  description={landing.meta.description}
+  indexed
+>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <main class={cn(pageContainerVariants({ width: "landing" }), "flex flex-col overflow-x-clip pb-12")}>
+    <LandingHero>
+      <HeroCopy copy={landing} signInUrl={signInUrl} privacyUrl={privacyUrl} />
+      <ProductSample
+        client:visible
+        brand={frCatalog.common.brand}
+        copy={landing.sample}
+        dayCopy={{ locale: copy.intlLocale, ...chrome.sampleDay }}
+        deadlines={sampleDeadlines(copy)}
+      />
+    </LandingHero>
+    <LandingDetails copy={landing} signInUrl={signInUrl} privacyUrl={privacyUrl} />
+  </main>
+</SiteLayout>

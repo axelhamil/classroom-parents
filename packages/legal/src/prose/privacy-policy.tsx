@@ -155,14 +155,15 @@ export function PrivacyPolicyBody({ contactEmail, PageLink }: LegalProseProps) {
         <TypographyH2>Intelligence artificielle (Anthropic)</TypographyH2>
         <TypographyP>
           Certaines lectures passent par les modèles Claude d'Anthropic, PBC, qui agit comme
-          sous-traitant. Les devoirs Classroom, eux, sont lus sans intelligence artificielle.
+          sous-traitant. Les devoirs Classroom, eux, sont lus sans intelligence artificielle. L'IA
+          ne fait que lire du texte et répondre par du texte : elle ne génère jamais d'image, de
+          vidéo, de son ni aucun autre média.
         </TypographyP>
         <TypographyList>
           <li>
             Annonces : leur texte et leur date de publication sont envoyés pour en tirer les
-            échéances, après minimisation. Les prénoms de vos enfants y sont remplacés par
-            [ENFANT_1], [ENFANT_2], et les adresses e-mail, numéros de téléphone et liens en sont
-            retirés.
+            échéances, après minimisation. Les prénoms de vos enfants y sont remplacés par [ENFANT],
+            et les adresses e-mail, numéros de téléphone et liens en sont retirés.
           </li>
           <li>
             Documents, échéances écrites en langage courant, traductions : envoyés seulement quand

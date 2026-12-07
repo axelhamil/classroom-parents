@@ -1,9 +1,19 @@
-import { frCatalog } from "@packages/i18n";
-import { LEGAL_PAGE_IDS, LEGAL_PAGE_PATHS, type LegalPageId } from "@packages/legal/legal-pages";
+import { enSiteCatalog, frCatalog } from "@packages/i18n";
+import {
+  EN_LEGAL_PAGE_IDS,
+  EN_LEGAL_PAGE_PATHS,
+  type EnLegalPageId,
+  hasEnglishVersion,
+  LEGAL_PAGE_IDS,
+  LEGAL_PAGE_PATHS,
+  type LegalPageId,
+} from "@packages/legal/legal-pages";
 import type { LegalProseProps } from "@packages/legal/legal-prose";
 import { AccessibilityBody } from "@packages/legal/prose/accessibility";
 import { CookiesBody } from "@packages/legal/prose/cookies";
 import { DataRightsBody } from "@packages/legal/prose/data-rights";
+import { EnPrivacyPolicyBody } from "@packages/legal/prose/en/privacy-policy";
+import { EnTermsBody } from "@packages/legal/prose/en/terms";
 import { NoticeBody } from "@packages/legal/prose/notice";
 import { PrivacyPolicyBody } from "@packages/legal/prose/privacy-policy";
 import { SubProcessorsBody } from "@packages/legal/prose/sub-processors";
@@ -19,6 +29,7 @@ export interface LegalPage {
   title: string;
   subtitle: string;
   description: string;
+  alternate?: string;
   Body: ComponentType<LegalProseProps>;
 }
 
@@ -52,10 +63,31 @@ export const LEGAL_PAGES: readonly LegalPage[] = LEGAL_PAGE_IDS.map((id) => ({
   id,
   slug: LEGAL_PAGE_PATHS[id].replace(/^\/legal\//, ""),
   description: legalPages[id],
+  alternate: hasEnglishVersion(id) ? EN_LEGAL_PAGE_PATHS[id] : undefined,
   ...PAGES[id],
 }));
 
-export const LEGAL_FOOTER_LINKS = LEGAL_PAGE_IDS.map((id) => ({
-  href: LEGAL_PAGE_PATHS[id],
-  label: legal.routes[id],
+const EN_PAGES = {
+  privacyPolicy: EnPrivacyPolicyBody,
+  terms: EnTermsBody,
+} satisfies Record<EnLegalPageId, ComponentType<LegalProseProps>>;
+
+const enLegal = enSiteCatalog.legal;
+
+export const EN_LEGAL_PAGES: readonly LegalPage[] = EN_LEGAL_PAGE_IDS.map((id) => ({
+  id,
+  slug: EN_LEGAL_PAGE_PATHS[id].replace(/^\/en\/legal\//, ""),
+  title: enLegal[id].title,
+  subtitle: enLegal.updated,
+  description: enLegal[id].description,
+  alternate: LEGAL_PAGE_PATHS[id],
+  Body: EN_PAGES[id],
 }));
+
+export const LEGAL_FOOTER_LINKS = {
+  fr: LEGAL_PAGE_IDS.map((id) => ({ href: LEGAL_PAGE_PATHS[id], label: legal.routes[id] })),
+  en: [
+    ...EN_LEGAL_PAGE_IDS.map((id) => ({ href: EN_LEGAL_PAGE_PATHS[id], label: enLegal[id].title })),
+    { href: LEGAL_PAGE_PATHS.notice, label: enLegal.noticeLink },
+  ],
+};

@@ -1,8 +1,15 @@
 import { type AuditedPage, audit, COLOR_SCHEMES, tabTo } from "@packages/test/a11y";
 import { expect, test } from "@playwright/test";
 
-const PAGES: readonly AuditedPage[] = [
+interface SitePage extends AuditedPage {
+  readonly lang?: "en";
+}
+
+const PAGES: readonly SitePage[] = [
   { name: "landing", path: "/" },
+  { name: "English landing", path: "/en", lang: "en" },
+  { name: "English privacy policy", path: "/en/legal/privacy-policy", lang: "en" },
+  { name: "English terms", path: "/en/legal/terms", lang: "en" },
   { name: "school administrator guide", path: "/ecoles" },
   { name: "legal notice", path: "/legal/notice" },
   { name: "data rights", path: "/legal/data-rights" },
@@ -23,7 +30,7 @@ for (const colorScheme of COLOR_SCHEMES) {
 
     for (const target of PAGES) {
       test(target.name, async ({ page }) => {
-        await audit(page, target, "fr");
+        await audit(page, target, target.lang ?? "fr");
         await expect(page.locator("html")).toHaveClass(
           colorScheme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b)/,
         );
@@ -89,6 +96,55 @@ test.describe("without JavaScript", () => {
     ).toBeVisible();
     await expect(page.getByText(/Limited Use requirements/)).toBeVisible();
   });
+
+  test("states the purpose in English on the first screen and links the English policy", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("KeepUpKids");
+    await expect(page.locator("main")).toContainText(
+      "KeepUpKids helps parents keep track of their children's school deadlines by reading their children's Google Classroom in read-only mode",
+    );
+    await expect(
+      page.getByRole("link", { name: "Read our privacy policy" }).first(),
+    ).toHaveAttribute("href", "/en/legal/privacy-policy");
+    await expect(page.locator("main")).toContainText("never generates images");
+  });
+
+  test("serves the English policy with its Google user data section", async ({ page }) => {
+    await page.goto("/en/legal/privacy-policy");
+
+    await expect(
+      page.getByRole("heading", { name: "Google user data", exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText(/including the Limited Use requirements/)).toBeVisible();
+    await expect(
+      page.getByText("classroom.announcements.readonly", { exact: false }),
+    ).toBeVisible();
+    await expect(page.locator("main")).toContainText("never generates images");
+  });
+
+  for (const [french, english] of [
+    ["/", "/en"],
+    ["/legal/privacy-policy", "/en/legal/privacy-policy"],
+    ["/legal/terms", "/en/legal/terms"],
+  ] as const) {
+    test(`links ${french} and ${english} to each other`, async ({ page }) => {
+      for (const [path, other, otherLang] of [
+        [french, english, "en"],
+        [english, french, "fr"],
+      ] as const) {
+        await page.goto(path);
+
+        await expect(page.locator(`link[rel=alternate][hreflang=${otherLang}]`)).toHaveAttribute(
+          "href",
+          new RegExp(`${other}$`),
+        );
+        await expect(page.locator(`header a[lang=${otherLang}]`)).toHaveAttribute("href", other);
+      }
+    });
+  }
 
   test("shows the product sample in its final state", async ({ page }) => {
     await page.goto("/");

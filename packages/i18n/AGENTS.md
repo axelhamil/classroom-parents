@@ -1,6 +1,6 @@
 # i18n rules
 
-The translation source of truth: typed catalogs, locale helpers and an isolated i18next factory, shared by the app (UI) and the API (emails). Auto-loaded under `packages/i18n/`. The product is French only (`LOCALES = ["fr"]`). How the front consumes it (the "no literal at the call site" rule, `getErrorsT`): `apps/app/CLAUDE.md`.
+The translation source of truth: typed catalogs, locale helpers and an isolated i18next factory, shared by the app (UI) and the API (emails). Auto-loaded under `packages/i18n/`. The product is French only (`LOCALES = ["fr"]`); the one exception is `catalogs/en/site.ts`, the English public site, typed by `site-copy.ts` on the French landing's shape so a French landing key missing in English fails the type-check. How the front consumes it (the "no literal at the call site" rule, `getErrorsT`): `apps/app/CLAUDE.md`.
 
 ## Layout
 

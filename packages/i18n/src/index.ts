@@ -4,6 +4,7 @@
 // import `createI18n`.
 import "./types";
 
+export { default as enSiteCatalog } from "./catalogs/en/site";
 export { default as frCatalog, NAMESPACES, type Namespace } from "./catalogs/fr";
 export { type CreateI18nOptions, createI18n, fixedT, i18nFor } from "./create-instance";
 export {
@@ -28,3 +29,4 @@ export {
 } from "./locales";
 export { lookupCatalogValue } from "./lookup";
 export { resolveLocale } from "./resolve";
+export type { EnLegalCopy, EnSiteCatalog, SiteChromeCopy, SiteLandingCopy } from "./site-copy";

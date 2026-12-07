@@ -2,15 +2,20 @@
 import { frCatalog } from "@packages/i18n";
 import "@packages/ui/globals.css";
 import { BrandLink, BrandMark } from "@packages/ui/components/ui/brand-link";
+import { NavLink } from "@packages/ui/components/ui/nav-link";
 import { pageContainerVariants } from "@packages/ui/components/ui/page-container";
 import { cn } from "@packages/ui/libs/utils.js";
 import { THEME_COLORS } from "@packages/web-kit/theme/theme-colors";
 import { LEGAL_FOOTER_LINKS } from "../components/legal-pages";
+import { SITE_COPY, type SiteLocale } from "../components/site-copy";
 import { SiteFooter } from "../components/site-footer";
 import { ThemeToggle } from "../components/theme-toggle";
 import { env } from "../env";
 
 interface Props {
+  locale?: SiteLocale;
+  /** The path of this page in the other language, when it has one: hreflang alternates and the language switch. */
+  alternate?: string;
   title: string;
   description: string;
   indexed: boolean;
@@ -18,21 +23,27 @@ interface Props {
   ogDescription?: string;
 }
 
-const { common, site } = frCatalog;
+const { common } = frCatalog;
+const { locale = "fr", alternate } = Astro.props;
+const copy = SITE_COPY[locale];
+const { chrome } = copy;
+const otherLocale: SiteLocale = locale === "fr" ? "en" : "fr";
 const {
   title,
   description,
   indexed,
-  ogTitle = site.meta.ogTitle,
-  ogDescription = site.meta.ogDescription,
+  ogTitle = copy.landing.meta.ogTitle,
+  ogDescription = copy.landing.meta.ogDescription,
 } = Astro.props;
-const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, "");
+const cleanPath = Astro.url.pathname.replace(/(\/?index)?\.html$/, "") || "/";
 const canonical = new URL(cleanPath, env.PUBLIC_SITE_URL).href;
+const alternateUrl = alternate && new URL(alternate, env.PUBLIC_SITE_URL).href;
+const frenchUrl = locale === "fr" ? canonical : alternateUrl;
 const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -43,7 +54,16 @@ const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
     <meta name="description" content={description} />
     {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
+    {
+      alternateUrl && (
+        <>
+          <link rel="alternate" hreflang={locale} href={canonical} />
+          <link rel="alternate" hreflang={otherLocale} href={alternateUrl} />
+          <link rel="alternate" hreflang="x-default" href={frenchUrl} />
+        </>
+      )
+    }
+    <meta property="og:locale" content={copy.ogLocale} />
     <meta property="og:site_name" content={common.brand} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={ogTitle} />
@@ -71,18 +91,27 @@ const ogImage = new URL("/icons/icon-512.png", env.PUBLIC_SITE_URL).href;
         "flex h-app-bar items-center justify-between",
       )}
     >
-      <BrandLink href="/">
+      <BrandLink href={copy.home}>
         <BrandMark className="size-11" />
         {common.brand}
       </BrandLink>
-      <ThemeToggle
-        client:only="react"
-        label={common.theme.label}
-        current={common.theme.current}
-        modes={common.theme}
-      />
+      <div class="flex items-center gap-2">
+        {
+          alternate && (
+            <NavLink href={alternate} hrefLang={otherLocale} lang={otherLocale}>
+              {chrome.languageSwitch}
+            </NavLink>
+          )
+        }
+        <ThemeToggle
+          client:only="react"
+          label={chrome.theme.label}
+          current={chrome.theme.current}
+          modes={chrome.theme}
+        />
+      </div>
     </header>
     <slot />
-    <SiteFooter label={common.legalFooter.ariaLabel} links={LEGAL_FOOTER_LINKS} />
+    <SiteFooter label={chrome.footerLabel} links={LEGAL_FOOTER_LINKS[locale]} />
   </body>
 </html>

@@ -10,6 +10,7 @@ export default {
       "Application pour parents : lit en lecture seule les annonces et devoirs Google Classroom de chaque enfant, range les échéances par semaine et envoie une alerte avant chacune.",
     audience: "Parents d'élèves",
   },
+  languageSwitch: "English",
   cta: "Continuer avec Google",
   headline: "KeepUpKids : les échéances scolaires de vos enfants, sans en oublier une.",
   lead: "Une application gratuite pour les parents. Elle lit le Google Classroom de chaque enfant, range contrôles, devoirs, sorties et papiers à signer dans une même semaine, et vous alerte avant chacun.",
@@ -43,6 +44,8 @@ export default {
     neverWrite: "Rien n'est jamais écrit, publié ni modifié dans Classroom.",
     neverSell:
       "Ces données ne sont ni vendues, ni utilisées pour de la publicité, ni pour entraîner des modèles d'intelligence artificielle.",
+    aiReadsOnly:
+      "L'IA ne fait que lire du texte : les annonces pour en tirer les dates et, à votre demande, un document, une échéance écrite ou une traduction. Elle ne génère jamais d'image, de vidéo, de son ni aucun autre média.",
     limitedUse:
       "L'utilisation et le transfert à toute autre application des informations reçues des API Google respectent la Google API Services User Data Policy, y compris ses exigences d'usage limité (Limited Use).",
     policyLink: "Lire la Google API Services User Data Policy",

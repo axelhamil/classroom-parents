@@ -1,4 +1,4 @@
-import type { frCatalog } from "@packages/i18n";
+import type { SiteLandingCopy } from "@packages/i18n";
 import { Badge } from "@packages/ui/components/ui/badge";
 import { BrandMark } from "@packages/ui/components/ui/brand-link";
 import { ChildAvatar } from "@packages/ui/components/ui/child-avatar";
@@ -37,7 +37,7 @@ export interface SampleDeadline {
 
 export interface ProductSampleProps {
   brand: string;
-  copy: (typeof frCatalog)["site"]["sample"];
+  copy: SiteLandingCopy["sample"];
   dayCopy: SampleDayCopy;
   deadlines: SampleDeadline[];
 }

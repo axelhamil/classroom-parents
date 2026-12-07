@@ -1,0 +1,7 @@
+---
+import { EN_LEGAL_PAGE_PATHS } from "@packages/legal/legal-pages";
+import Landing from "../../components/landing.astro";
+import { SITE_COPY } from "../../components/site-copy";
+---
+
+<Landing locale="en" alternate={SITE_COPY.fr.home} privacyUrl={EN_LEGAL_PAGE_PATHS.privacyPolicy} />

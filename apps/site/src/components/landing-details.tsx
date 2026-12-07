@@ -1,7 +1,8 @@
-import type { frCatalog } from "@packages/i18n";
+import type { SiteLandingCopy } from "@packages/i18n";
 import { IconTile } from "@packages/ui/components/ui/icon-tile";
 import {
   AccountIcon,
+  AiIcon,
   AlertsOnIcon,
   FamilyIcon,
   NeverIcon,
@@ -35,6 +36,7 @@ const GOOGLE_DATA_USES = [
   { key: "classroom", icon: ReadClassroomIcon },
   { key: "neverWrite", icon: ReadOnlyIcon },
   { key: "neverSell", icon: NeverIcon },
+  { key: "aiReadsOnly", icon: AiIcon },
 ] as const;
 
 const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
@@ -42,7 +44,7 @@ const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-service
 export const FAQ_QUESTIONS = ["blocked", "data", "deletion"] as const;
 
 export interface LandingDetailsProps {
-  copy: (typeof frCatalog)["site"];
+  copy: SiteLandingCopy;
   signInUrl: string;
   privacyUrl: string;
 }

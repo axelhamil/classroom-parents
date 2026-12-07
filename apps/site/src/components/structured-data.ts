@@ -1,30 +1,36 @@
-import { frCatalog } from "@packages/i18n";
+import { frCatalog, type SiteLandingCopy } from "@packages/i18n";
 import { FAQ_QUESTIONS } from "./landing-details";
 
 const { common, site } = frCatalog;
 
-export function structuredData(siteUrl: string) {
+export interface LandingPage {
+  url: string;
+  lang: string;
+  copy: SiteLandingCopy;
+}
+
+export function structuredData({ url, lang, copy }: LandingPage) {
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": `${siteUrl}/#app`,
+        "@id": `${url}#app`,
         name: common.brand,
-        url: `${siteUrl}/`,
+        url,
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web, Android, iOS",
-        inLanguage: "fr",
-        description: site.meta.applicationDescription,
-        audience: { "@type": "Audience", audienceType: site.meta.audience },
+        inLanguage: lang,
+        description: copy.meta.applicationDescription,
+        audience: { "@type": "Audience", audienceType: copy.meta.audience },
       },
       {
         "@type": "FAQPage",
-        inLanguage: "fr",
+        inLanguage: lang,
         mainEntity: FAQ_QUESTIONS.map((question) => ({
           "@type": "Question",
-          name: site.faq[question].question,
-          acceptedAnswer: { "@type": "Answer", text: site.faq[question].answer },
+          name: copy.faq[question].question,
+          acceptedAnswer: { "@type": "Answer", text: copy.faq[question].answer },
         })),
       },
     ],

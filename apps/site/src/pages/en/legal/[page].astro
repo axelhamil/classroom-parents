@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from "astro";
+import LegalPageView from "../../../components/legal-page.astro";
+import { EN_LEGAL_PAGES } from "../../../components/legal-pages";
+
+export const getStaticPaths = (() =>
+  EN_LEGAL_PAGES.map((page) => ({
+    params: { page: page.slug },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+---
+
+<LegalPageView locale="en" page={Astro.props.page} />

@@ -1,4 +1,4 @@
-import type { frCatalog } from "@packages/i18n";
+import type { SiteLandingCopy } from "@packages/i18n";
 import { ReadOnlyIcon } from "@packages/ui/components/ui/icons";
 import {
   LandingAction,
@@ -7,14 +7,16 @@ import {
   LandingLead,
   LandingReassurance,
 } from "@packages/ui/components/ui/landing";
+import { TextLink } from "@packages/ui/components/ui/text-link";
 import { GoogleCta } from "./google-cta";
 
 export interface HeroCopyProps {
-  copy: (typeof frCatalog)["site"];
+  copy: SiteLandingCopy;
   signInUrl: string;
+  privacyUrl: string;
 }
 
-export function HeroCopy({ copy, signInUrl }: HeroCopyProps) {
+export function HeroCopy({ copy, signInUrl, privacyUrl }: HeroCopyProps) {
   return (
     <LandingHeroCopy>
       <LandingHeadline>{copy.headline}</LandingHeadline>
@@ -24,6 +26,9 @@ export function HeroCopy({ copy, signInUrl }: HeroCopyProps) {
         <LandingReassurance>
           <ReadOnlyIcon aria-hidden />
           {copy.readOnly}
+        </LandingReassurance>
+        <LandingReassurance>
+          <TextLink href={privacyUrl}>{copy.googleData.privacyLink}</TextLink>
         </LandingReassurance>
       </LandingAction>
     </LandingHeroCopy>
