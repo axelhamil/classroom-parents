@@ -14,3 +14,4 @@ pnpm check:boundaries
 pnpm turbo run build type-check test --output-logs=errors-only
 pnpm check:duplication
 pnpm check:unused
+pnpm check:audit

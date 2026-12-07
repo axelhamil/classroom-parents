@@ -4,13 +4,25 @@ import type { AlertDispatchService } from "@modules/alerts/application/services/
 import type { WeeklyDigestService } from "@modules/alerts/application/services/weekly-digest.service";
 import type { ChildConnectionService } from "@modules/children/application/services/child-connection.service";
 import type { SyncDueChildrenService } from "@modules/classroom-sync/application/services/sync-due-children.service";
-import { type IInstrumentation, type ILogger, type IUnitOfWork, Result } from "@packages/ddd-kit";
+import {
+  type IInstrumentation,
+  type ILogger,
+  type IUnitOfWork,
+  Option,
+  Result,
+} from "@packages/ddd-kit";
 import type { IOutboxRepository } from "@packages/outbox/outbox.port";
 import { mockPort, type PortMock } from "@packages/test/bun";
 import type { RgpdService } from "../modules/rgpd/application/services/rgpd.service";
 import type { Logger } from "../shared/logger";
-import type { ISweepRunStore } from "../shared/ports/sweep-run.port";
-import { ClockService, runJobs, runPhases } from "../workers/clock";
+import type { ISweepRunStore, SweepRun } from "../shared/ports/sweep-run.port";
+import {
+  CLOCK_STALE_AFTER_MS,
+  CLOCK_TICK_LABEL,
+  ClockService,
+  runJobs,
+  runPhases,
+} from "../workers/clock";
 import type { DeliveryDrain } from "../workers/delivery";
 import { failed, type Job, succeeded } from "../workers/job";
 
@@ -131,6 +143,9 @@ describe("ClockService", () => {
     accessLoss.runOnce.mockResolvedValue(
       Result.ok({ claimed: 0, sent: 0, emailed: 0, missed: 0, cancelled: 0 }),
     );
+    const sweepRuns = mockPort<ISweepRunStore>();
+    sweepRuns.record.mockResolvedValue(Result.ok());
+    sweepRuns.list.mockResolvedValue(Result.ok([]));
     const delivery = mockPort<Pick<DeliveryDrain, "outbox" | "emails">>();
     delivery.outbox.mockImplementation(async () => {
       const dispatched = outbox.length;
@@ -154,7 +169,7 @@ describe("ClockService", () => {
         RgpdService: mockPort<RgpdService>(),
         ITransactionService: mockPort<IUnitOfWork>(),
         IInstrumentation: instrumentation,
-        ISweepRunStore: mockPort<ISweepRunStore>(),
+        ISweepRunStore: sweepRuns,
         IOutboxRepository: mockPort<IOutboxRepository>(),
         DeliveryDrain: delivery,
       },
@@ -170,7 +185,7 @@ describe("ClockService", () => {
       mockPort<Logger>(),
     );
 
-    return { service, pushed, emailed };
+    return { service, pushed, emailed, sync, sweepRuns };
   }
 
   it("given a reminder due at tick time, then that same tick pushes it and sends its email", async () => {
@@ -181,6 +196,71 @@ describe("ClockService", () => {
     expect(report.ok).toBe(true);
     expect(pushed).toEqual(["reminder"]);
     expect(emailed).toEqual(["reminder"]);
+  });
+
+  it("given a tick whose jobs all succeed, then it records the clock heartbeat", async () => {
+    const { service, sweepRuns } = clock();
+
+    await service.tick();
+
+    expect(sweepRuns.record).toHaveBeenCalledWith(
+      expect.objectContaining({ label: CLOCK_TICK_LABEL, outcome: "ok" }),
+    );
+  });
+
+  it("given a tick with a failed job, then the heartbeat is not refreshed", async () => {
+    const { service, sync, sweepRuns } = clock();
+    sync.runOnce.mockResolvedValue(
+      Result.fail({ code: "SYNC_PROVIDER_FAILURE", message: "claim failed" }),
+    );
+
+    const report = await service.tick();
+
+    expect(report.ok).toBe(false);
+    expect(sweepRuns.record).not.toHaveBeenCalled();
+  });
+
+  describe("heartbeat", () => {
+    const now = Date.parse("2026-12-07T12:00:00.000Z");
+    const tickRun = (finishedAt: Date): SweepRun => ({
+      label: CLOCK_TICK_LABEL,
+      startedAt: finishedAt,
+      finishedAt,
+      outcome: "ok",
+      durationMs: 10,
+      count: 5,
+    });
+
+    it("given the service never ticked, then the clock is not stale", async () => {
+      const { service } = clock();
+
+      const heartbeat = (await service.heartbeat(now)).getValue();
+
+      expect(heartbeat.stale).toBe(false);
+      expect(heartbeat.lastTickAt.isNone()).toBe(true);
+    });
+
+    it("given the last tick is within the threshold, then the clock is not stale", async () => {
+      const { service, sweepRuns } = clock();
+      const lastTick = new Date(now - CLOCK_STALE_AFTER_MS);
+      sweepRuns.list.mockResolvedValue(Result.ok([tickRun(lastTick)]));
+
+      const heartbeat = (await service.heartbeat(now)).getValue();
+
+      expect(heartbeat.stale).toBe(false);
+      expect(heartbeat.lastTickAt).toEqual(Option.some(lastTick));
+    });
+
+    it("given the last tick is older than the threshold, then the clock is stale", async () => {
+      const { service, sweepRuns } = clock();
+      sweepRuns.list.mockResolvedValue(
+        Result.ok([tickRun(new Date(now - CLOCK_STALE_AFTER_MS - 1))]),
+      );
+
+      const heartbeat = (await service.heartbeat(now)).getValue();
+
+      expect(heartbeat.stale).toBe(true);
+    });
   });
 });
 

@@ -134,6 +134,7 @@ curl -s https://api.<domain>/livez                      # 200
 curl -s https://api.<domain>/readyz                     # 200, database pass
 curl -s -o /dev/null -w '%{http_code}\n' -X POST https://api.<domain>/internal/tick -H 'Authorization: Bearer wrong'   # 401
 curl -s -X POST https://api.<domain>/internal/tick -H "Authorization: Bearer $CRON_SECRET"   # 200, one outcome per job
+curl -s https://api.<domain>/internal/health -H "Authorization: Bearer $CRON_SECRET"         # 200, lastTickAt set by the tick above
 curl -sI https://app.<domain>/sw.js                     # Cache-Control: no-cache and the CSP
 curl -sI https://app.<domain>/assets/missing.js         # 404
 ```
@@ -142,7 +143,7 @@ Then sign in on `https://app.<domain>`, and check that the Worker's invocations 
 
 ## 12. Rollback
 
-Vercel, project, Deployments, previous production deployment, Instant Rollback (app, site or api). The schema is not rolled back: the expand/contract rule (step 3, Migrations) keeps the previous api running on it. A Worker: `wrangler rollback`.
+Vercel, project, Deployments, previous production deployment, Instant Rollback (app, site or api). On Hobby, Instant Rollback reaches only the deployment right before the current one; to go back further, redeploy the release tag you want (Deployments, Create Deployment, the tag `vX.Y.Z`), which builds and migrates like any production build. The schema is not rolled back: the expand/contract rule (step 3, Migrations) keeps the previous api running on it. A Worker: `wrangler rollback`.
 
 ## 13. Free-tier budget
 
@@ -164,6 +165,50 @@ Other limits:
 - One cron a day on Hobby, fired within its hour: the sweep is daily, the tick lives on Cloudflare.
 - Neon sleeps after 5 min idle: the first request after that waits for a cold start.
 - Google Testing mode until verification: 100 test users at most and refresh tokens that expire after 7 days (children then fall to `needs_reconnect`).
+
+## 14. Clock monitor
+
+Nothing fails visibly when the clock stops: no sync, no reminder, no digest, and every request still answers. Each successful tick records a heartbeat; `GET /internal/health` (bearer `CRON_SECRET`) answers 200 while the last successful tick is under 45 minutes old, or while the service has never ticked, and 503 past that. `.github/workflows/clock-health.yml` calls it every 30 minutes and fails on anything but 200; GitHub then emails whoever last changed that workflow's schedule (Settings, Notifications, Actions: "Send notifications for failed workflows only").
+
+```sh
+gh variable set API_URL --body "https://api.<domain>"
+gh secret set CRON_SECRET          # the value of step 9
+gh workflow run clock-health.yml   # first run by hand: green
+```
+
+A tick whose jobs failed does not refresh the heartbeat, so a clock that runs but fails every time is reported too. GitHub delays scheduled runs under load and disables them after 60 days without activity on the repository: a push re-enables them.
+
+## 15. Backups
+
+Neon Free restores only the last 6 hours. `.github/workflows/backup.yml` runs `pg_dump` (Postgres 18 client) on `DATABASE_URL_DIRECT` every night at 02:17 UTC, streams it into `gpg` (AES-256, symmetric) and uploads it to a Cloudflare R2 bucket created with the **EU jurisdiction**, as `db/<YYYY-MM-DDTHHMMZ>.dump.gpg`. Why R2 and not a workflow artifact: an artifact's region is not guaranteed, the bucket's is. The passphrase never goes anywhere else: keep it in a password manager, a lost passphrase is a lost backup.
+
+1. Cloudflare, R2, Create bucket, location **Jurisdiction: European Union**. Its S3 endpoint is then `https://<account id>.eu.r2.cloudflarestorage.com`.
+2. Bucket, Settings, Object lifecycle rules: delete objects after 30 days (the workflow keeps no retention logic of its own).
+3. R2, Manage API tokens, create a token with **Object Read & Write** on that bucket only.
+4. Repository variables and secrets; the workflow reads nothing else, so moving the bucket to another account is only these four values:
+
+```sh
+gh variable set R2_ENDPOINT --body "https://<account id>.eu.r2.cloudflarestorage.com"
+gh variable set R2_BUCKET --body "<bucket>"
+gh secret set R2_ACCESS_KEY_ID          # the token's access key id
+gh secret set R2_SECRET_ACCESS_KEY      # the token's secret access key
+gh secret set DATABASE_URL_DIRECT       # the direct string of step 2
+gh secret set BACKUP_PASSPHRASE         # openssl rand -base64 32, also in your password manager
+gh workflow run backup.yml              # first run by hand: green, one object under db/
+```
+
+**Restore** into a new database, never over the live one, then point the api at it once checked. With the same four R2 values and the passphrase in the shell (`aws` CLI v2, or `docker run --rm -v "$PWD":/aws -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION amazon/aws-cli` in its place):
+
+```sh
+export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID" AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY" AWS_DEFAULT_REGION=auto
+aws s3 ls "s3://$R2_BUCKET/db/" --endpoint-url "$R2_ENDPOINT"                       # pick the dump wanted
+aws s3 cp "s3://$R2_BUCKET/db/<YYYY-MM-DDTHHMMZ>.dump.gpg" backup.dump.gpg --endpoint-url "$R2_ENDPOINT"
+createdb restore_<date>                                                             # or a new Neon branch or database
+gpg --batch --pinentry-mode loopback --passphrase-fd 3 --decrypt backup.dump.gpg 3<<<"$BACKUP_PASSPHRASE" \
+  | docker run --rm -i postgres:18-alpine pg_restore --no-owner --no-privileges --exit-on-error --dbname "$RESTORE_URL"
+```
+
+Compare the row counts of the main tables (`user`, `child_account`, `event`, `alert`) with what you expect, then swap `DATABASE_URL` and `DATABASE_URL_DIRECT` in the api project and redeploy. Rows written after the dump are lost: check `outbox_event` for what happened since. Tested end to end against the bucket: upload, size read back, identical download, every table restored with the same row counts.
 
 ## Test Classroom (demo domain)
 

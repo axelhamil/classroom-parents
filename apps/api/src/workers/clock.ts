@@ -1,5 +1,6 @@
-import type { IInstrumentation, ILogger } from "@packages/ddd-kit";
+import { type IInstrumentation, type ILogger, Option, Result } from "@packages/ddd-kit";
 import type { Logger } from "../shared/logger";
+import type { SweepRunStoreError } from "../shared/ports/sweep-run.port";
 import { type AiUsageWorkerDeps, aiUsageWatchPass } from "./ai-usage-worker";
 import { type AlertWorkerDeps, alertsPass } from "./alert-worker";
 import type { DeliveryDrain } from "./delivery";
@@ -32,6 +33,14 @@ export interface RunJobsOptions {
 export interface Phase {
   jobs: readonly Job[];
   budgetMs: number;
+}
+
+export const CLOCK_TICK_LABEL = "clock:tick";
+export const CLOCK_STALE_AFTER_MS = 45 * 60_000;
+
+export interface ClockHeartbeat {
+  lastTickAt: Option<Date>;
+  stale: boolean;
 }
 
 export const PRODUCERS_SHARE = 0.5;
@@ -102,7 +111,27 @@ export class ClockService {
     private readonly logger: Logger,
   ) {}
 
-  tick(): Promise<ClockReport> {
+  async tick(): Promise<ClockReport> {
+    const startedAt = new Date();
+    const report = await this.runTick();
+    if (report.ok) await this.recordTick(startedAt, report);
+
+    return report;
+  }
+
+  async heartbeat(now = Date.now()): Promise<Result<ClockHeartbeat, SweepRunStoreError>> {
+    const runs = await this.deps.ISweepRunStore.list();
+    if (runs.isFailure) return Result.fail(runs.getError());
+
+    const lastTickAt = Option.fromNullable(
+      runs.getValue().find((run) => run.label === CLOCK_TICK_LABEL)?.finishedAt,
+    );
+    const stale = lastTickAt.map((at) => now - at.getTime() > CLOCK_STALE_AFTER_MS).unwrapOr(false);
+
+    return Result.ok({ lastTickAt, stale });
+  }
+
+  private runTick(): Promise<ClockReport> {
     const { deps, logger } = this;
     const budgetMs = this.settings.tickBudgetMs;
 
@@ -127,6 +156,19 @@ export class ClockService {
       ],
       { budgetMs, instrumentation: deps.IInstrumentation, logger },
     );
+  }
+
+  private async recordTick(startedAt: Date, report: ClockReport): Promise<void> {
+    const recorded = await this.deps.ISweepRunStore.record({
+      label: CLOCK_TICK_LABEL,
+      startedAt,
+      finishedAt: new Date(),
+      outcome: "ok",
+      durationMs: report.durationMs,
+      count: report.jobs.length,
+    });
+    if (recorded.isFailure)
+      this.logger.warn({ err: recorded.getError().cause }, "clock tick heartbeat not recorded");
   }
 
   sweep(): Promise<ClockReport> {

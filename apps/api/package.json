@@ -65,7 +65,7 @@
     "@sentry/bun": "^11.9.0",
     "@vercel/functions": "^3.11.2",
     "better-auth": "1.7.14",
-    "hono": "^4.13.14",
+    "hono": "^4.13.23",
     "hono-pino": "^0.10.3",
     "inwire": "^4.0.1",
     "pg": "^8.23.1",

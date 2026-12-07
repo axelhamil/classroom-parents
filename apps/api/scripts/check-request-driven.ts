@@ -4,7 +4,9 @@
  * through the platform's waitUntil; a due reminder is pushed by the clock tick; two ticks
  * racing push it once; the live stream ends cleanly at its maximum lifetime, a reconnect
  * listens before it answers, and a change made while no stream was open is in the agenda
- * the client refetches on reconnect.
+ * the client refetches on reconnect; a parent who reloads past the stream cap gets the new
+ * stream and the oldest ends; a successful tick refreshes the clock heartbeat that
+ * /internal/health reads, and a stale heartbeat answers 503.
  */
 
 import { exitUnlessLocalDatabase, stepRunner } from "@packages/test/db-check";
@@ -12,7 +14,7 @@ import { exitUnlessLocalDatabase, stepRunner } from "@packages/test/db-check";
 exitUnlessLocalDatabase("check-request-driven", process.env.DATABASE_URL);
 
 import { alert } from "@modules/alerts/schemas/alert.schema";
-import { and, db, emailSchema, eq, inArray, outboxSchema } from "@packages/drizzle";
+import { and, db, emailSchema, eq, inArray, outboxSchema, sweepSchema } from "@packages/drizzle";
 import { EventTypes } from "@packages/events";
 import { makeSignature } from "better-auth/crypto";
 import { z } from "zod";
@@ -20,7 +22,9 @@ import { auth } from "../src/auth";
 import { di } from "../src/container";
 import { createRequestDrivenApp } from "../src/request-driven";
 import { env, FRONT_ORIGINS } from "../src/shared/env";
+import { MAX_STREAMS_PER_USER } from "../src/shared/services/notification-stream-hub";
 import { PgUserStreamPublisher } from "../src/shared/services/user-stream-relay";
+import { CLOCK_STALE_AFTER_MS, CLOCK_TICK_LABEL } from "../src/workers/clock";
 import { requireFakeProviders, seedDemoFamily } from "./demo-family";
 import { removeProbeUsers } from "./google-oauth-fixture";
 
@@ -68,14 +72,17 @@ function client(cookie: string) {
     );
 }
 
-function tick() {
+function internal(path: string, method = "POST") {
   return handler.fetch(
-    new Request("http://api.local/internal/tick", {
-      method: "POST",
+    new Request(`http://api.local/internal/${path}`, {
+      method,
       headers: { Authorization: `Bearer ${env.CRON_SECRET ?? ""}` },
     }),
   );
 }
+
+const tick = () => internal("tick");
+const clockTick = eq(sweepSchema.sweepRun.label, CLOCK_TICK_LABEL);
 
 async function readUntilEnd(body: ReadableStream<Uint8Array>): Promise<string> {
   let text = "";
@@ -97,6 +104,7 @@ const { step, run } = stepRunner("check-request-driven", async () => {
   await db
     .delete(emailSchema.emailMessage)
     .where(eq(emailSchema.emailMessage.toAddress, parentEmail));
+  await db.delete(sweepSchema.sweepRun).where(clockTick);
 });
 
 run(async () => {
@@ -207,6 +215,38 @@ run(async () => {
       pushes === 1 &&
       sent.every(({ status }) => status === "sent"),
     { pushes, sent, reports },
+  );
+
+  const [heartbeat] = await db
+    .select({ finishedAt: sweepSchema.sweepRun.finishedAt })
+    .from(sweepSchema.sweepRun)
+    .where(clockTick);
+  const fresh = await internal("health", "GET");
+  await db
+    .update(sweepSchema.sweepRun)
+    .set({ finishedAt: new Date(Date.now() - CLOCK_STALE_AFTER_MS - 60_000) })
+    .where(clockTick);
+  const stale = await internal("health", "GET");
+  await step(
+    "a successful tick refreshes the clock heartbeat, and its health answers 503 once it is stale",
+    heartbeat !== undefined && fresh.status === 200 && stale.status === 503,
+    { heartbeat, fresh: await fresh.json(), stale: await stale.json() },
+  );
+
+  const reloads = Array.from({ length: MAX_STREAMS_PER_USER + 1 }, () => new AbortController());
+  const reloaded: Response[] = [];
+  for (const controller of reloads)
+    reloaded.push(await call("/stream", "GET", undefined, controller.signal));
+  const evictedAt = Date.now();
+  const oldest = reloaded[0]?.body;
+  if (!oldest) throw new Error("stream without body");
+  await readUntilEnd(oldest);
+  const evictedAfterMs = Date.now() - evictedAt;
+  for (const controller of reloads) controller.abort();
+  await step(
+    "a parent who reloads past the stream cap is served, and the oldest stream ends at once",
+    reloaded.every(({ status }) => status === 200) && evictedAfterMs < 1_000,
+    { statuses: reloaded.map(({ status }) => status), evictedAfterMs },
   );
 
   const lifetimeMs = env.STREAM_MAX_LIFETIME_MS ?? 0;

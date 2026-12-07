@@ -178,9 +178,21 @@ startupProbe:
 
 Use `/readyz` as the startup probe and pin `min_instances ≥ 1` (the api holds a Postgres `LISTEN` connection, scale-to-zero kills the outbox dispatcher; see [`docs/EVENTS.md`](EVENTS.md)).
 
-### Vercel / Netlify / Lambda
+### Vercel (request-driven)
 
-Not applicable, the api is **not deployable on serverless functions** (same reason as the outbox dispatcher). See README "Deployment" + [`docs/EVENTS.md`](EVENTS.md#deployment-requirements).
+No load balancer reads `/readyz` on a function: it is for an external monitor and for the deploy check. What a function cannot show on its own is a stopped clock, since every request still answers; that is the clock heartbeat below.
+
+## Clock heartbeat (`GET /internal/health`)
+
+In request-driven mode the jobs run only when the external clock calls `/internal/tick`. Each tick whose jobs all succeeded records `clock:tick` in `sweep_run`; `/internal/health`, behind the same bearer as the tick (`CRON_SECRET`, unset = 404, a wrong secret spends the clock rate limit), answers:
+
+| Last successful tick | Status | HTTP |
+|---|---|---|
+| none yet (fresh deployment) | `pass`, `lastTickAt: null` | `200` |
+| under `CLOCK_STALE_AFTER_MS` (45 min, three missed ticks) | `pass` | `200` |
+| older | `fail` | `503` |
+
+It is a separate route, not a `/readyz` check: a dead clock does not stop the api from serving, so it must not mark the instance unready, and the threshold says nothing a probe without the secret should learn. `.github/workflows/clock-health.yml` polls it every 30 minutes and fails on any non-200 (setup: `docs/DEPLOY.md`, step 14).
 
 ## Monitoring integration
 

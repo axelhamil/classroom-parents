@@ -86,6 +86,7 @@ export const ROUTE_MAP: Record<RouteKey, SurfaceEntry> = {
   "POST /internal/tick": { uiLess: "external-client" },
   "GET /internal/sweep": { uiLess: "external-client" },
   "POST /internal/sweep": { uiLess: "external-client" },
+  "GET /internal/health": { uiLess: "external-client" },
   "GET /livez": { uiLess: "infra-probe" },
   "GET /readyz": { uiLess: "infra-probe" },
   "GET /startupz": { uiLess: "infra-probe" },
